@@ -176,7 +176,8 @@
   #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
   @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
-  .fs-statement { position: sticky; top: 160px; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; font-weight: 200; } /* a narrower measure: at most 416px of text */
+  /* the statement stays put at the top of its column (no longer sticky as the cards scroll past) */
+  .fs-statement { position: static; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; font-weight: 200; } /* a narrower measure: at most 416px of text */
   .fs-list { display: grid; gap: var(--gutter); overflow-x: clip; overflow-clip-margin: 0; } /* cards sliding in from the side don't widen the page */
   .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; background: rgb(0 0 0 / 0.2); color: #fff; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color 0.5s ease, color 0.5s ease; } /* at rest: white text on black at 20%, blurring the photo behind (like the Contact panel) */
   /* Highlight: each card takes one of the hero's three color pairs, the tint as its fill and the matching deeper
