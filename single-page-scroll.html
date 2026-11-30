@@ -13,7 +13,7 @@
   @media (max-width: 1440px) { :root { --inset-x: calc(clamp(60px, calc(15.35vw - 57.9px), 200px) / 2); } }
   /* 180px between the content sections (.wrap already spaces them 4.5rem) */
   .wrap > section + section { margin-top: calc(180px - 4.5rem); }
-  #team, #pipeline-section, #news { margin-top: calc(180px + 80px - 4.5rem); } /* 80px more above Team, Pipeline and News, between the pixel transition above each and its label */
+  #pipeline-section { margin-top: calc(180px + 80px - 4.5rem); } /* 80px more above Pipeline, between the pixel transition above it and its label */
   /* About sits right under the hero, and Science right under About, with no gap (cancels .wrap's 4.5rem) */
   #about, #factoids { margin-top: -4.5rem; }
   /* About and Science run edge to edge: the section's band reaches the screen edges while the gutter padding keeps
@@ -172,7 +172,7 @@
      palette blue. */
   #factoids { background: transparent; color: var(--ink); padding-block: 180px; } /* light: no band, dark text on the page */
   /* Background: the photo (GettyImages-1316453720, flipped) filling the section edge to edge, under a black overlay at 10% */
-  #factoids { background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.1)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; }
+  #factoids { background: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; }
   #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
   @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
@@ -325,6 +325,11 @@
     top: 50%; left: 0; width: min(580px, 60vw); aspect-ratio: 580 / 500; transform: translateY(-50%);
     background: url("work/watermark.svg") 0 50% / contain no-repeat;
   }
+  /* The watermark slides in from the left with the glow (same .glow-in trigger), a beat behind it, and back out as the band leaves */
+  @media (prefers-reduced-motion: no-preference) {
+    #news::after { opacity: 0; transform: translate(-30%, -50%); transition: transform 2.4s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 2.4s ease-out; }
+    #news.glow-in::after { opacity: 1; transform: translateY(-50%); transition-delay: 0.3s; }
+  }
   #news .news-intro .section-head { margin-bottom: 2.5rem; } /* space above the cards when they stack under it (phones) */
   /* Two columns above phone width: the section label in the left third, the cards stacked in the right two
      thirds (in from the right edge by the side inset) */
@@ -402,11 +407,19 @@
      screens), the same blue and strength as the Focus and News glows. Drawn as a gradient with a long, eased falloff
      rather than a blurred shape, so the band's own edges contain it. */
   #team { position: relative; } /* Team gets the same glow */
+  /* Team on a solid #75b1db band that runs the full screen width (painted out past the section's sides with a clipped
+     shadow, so the layout stays put), with 200px of the band above and below the content */
+  #team { background: #75b1db; box-shadow: 0 0 0 100vmax #75b1db; clip-path: inset(0 -100vmax); padding-block: 200px; }
   #pipeline-section::after, #team::after {
     content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none;
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
     right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
     background: radial-gradient(min(1800px, 135vw) min(400px, 30vw) at 50% 50%,
+      rgb(117 177 219 / 0.32), rgb(117 177 219 / 0.26) 25%, rgb(117 177 219 / 0.15) 55%, rgb(117 177 219 / 0.05) 80%, rgb(117 177 219 / 0));
+  }
+  /* Pipeline's oval is shorter: 3600 × 700px instead of 800px tall (same width, color and falloff) */
+  #pipeline-section::after {
+    background: radial-gradient(min(1800px, 135vw) min(350px, 26vw) at 50% 50%,
       rgb(117 177 219 / 0.32), rgb(117 177 219 / 0.26) 25%, rgb(117 177 219 / 0.15) 55%, rgb(117 177 219 / 0.05) 80%, rgb(117 177 219 / 0));
   }
   @media (min-width: 761px) {
@@ -512,15 +525,17 @@
     margin-top: -4.5rem; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
     min-height: 120px; /* starts right under Contact (the -4.5rem cancels the page's gap), so 120px is all footer */ align-items: center; gap: 1.5rem var(--gutter);
   }
+  #top > footer { background: #292e37; color: #fff; } /* dark footer: the dark ink as the fill, edge to edge, with white text and logo */
+  footer .footer-logo img { filter: brightness(0) invert(1); }
   @media (min-width: 761px) { #top > footer { padding-inline: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)) calc(max(var(--gutter), env(safe-area-inset-right, 0px)) + var(--inset-x)); } }
   footer .footer-main { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
   footer .footer-logo { display: block; line-height: 0; }
   footer .footer-logo img { display: block; width: 63px; height: auto; }
   footer .footer-legal, footer .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
   footer .footer-sep { opacity: 0.4; }
-  footer :is(.footer-legal, .footer-credit) { color: var(--ink); opacity: 0.6; } /* all the footer text in the dark ink at 60% */
+  footer :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.6; } /* all the footer text in white at 60% */
   footer :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: var(--link); } /* the links turn blue on hover */
+  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #75b1db; } /* the links turn light blue on hover */
   /* Team cards: the panel that slides in on hover (or keyboard focus) is the link blue instead of the dark ink */
   /* The rule under the tabs carries on to the right edge of the photo grid (above phone width, where the tabs sit in a row) */
   @media (min-width: 761px) {
@@ -537,6 +552,9 @@
   #team .person { background: transparent; padding: 0 0 1.75rem; }
   #team .person::before { display: none; }
   #team .person:is(:hover, :focus-visible) { color: var(--ink); }
+  #team .tab[aria-selected="true"] { background: #fff; color: var(--ink); } /* the selected tab is a white button with its dark label, and a white line */
+  #team .tab[aria-selected="true"]::after { background: #fff; }
+  #team .person-role { color: var(--ink); } /* job titles in dark ink on the blue band, instead of the muted gray */
   #team .person .person-photo { margin: 0 0 1rem; }
   #team .person:focus-visible .person-photo { outline: 2px solid var(--link); outline-offset: 3px; }
   /* Rollover: a soft blue gradient rises from the bottom of the photo and fades to clear 40% of the way up */
@@ -1548,14 +1566,14 @@
     }).observe(document.body);
   })();
 
-  // Section dividers (Focus → Pipeline, Pipeline → Team, Team → News; none under Factoids, which ends on its photo): a quick pixel wave in a 90px strip under the section (80px clear of the
+  // Section dividers (only Focus → Pipeline now; none under Factoids, Pipeline or Team): a quick pixel wave in a 90px strip under the section (80px clear of the
   // next label), in white against the sections' #ecf2f5. Flat, wide pixels (10 across, each 15% as tall as it is wide) fill in from the
   // bottom up as you scroll down, then clear the same way, so they pass through without covering either section's content.
   function pipelinePixels() {
-    ['science', 'pipeline-section', 'team'].forEach(id => { const el = document.getElementById(id); if (el) pixelDivider(el); });
+    ['science'].forEach(id => { const el = document.getElementById(id); if (el) pixelDivider(el); });
   }
   function pixelDivider(pipeline) {
-    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.9)', spread = 3; // white at 90%, like the Pipeline chart, against the #ecf2f5 page
+    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.7)', spread = 3; // white at 70%, like the Pipeline chart, against the #ecf2f5 page
     const gap = 90; // the strip's height, at every screen size: it fills the top half of the 180px space under the section
     pipeline.style.position = 'relative';
     const layer = document.createElement('div');
@@ -1569,14 +1587,6 @@
     const span = () => {
       const left = pipeline.getBoundingClientRect().left + parseFloat(getComputedStyle(pipeline).borderLeftWidth || 0);
       Object.assign(layer.style, { left: -left + 'px', right: 'auto', width: document.documentElement.clientWidth + 'px' });
-      // Team → News: the strip sits in the middle of the space, the same distance under the team names as above the News label
-      // (the names end 1.75rem above Team's bottom edge; the label starts at News's top padding)
-      if (pipeline.id === 'team' && pipeline.nextElementSibling) {
-        const next = pipeline.nextElementSibling, person = pipeline.querySelector('.person');
-        const above = person ? parseFloat(getComputedStyle(person).paddingBottom) : 0;
-        const space = next.getBoundingClientRect().top - pipeline.getBoundingClientRect().bottom + parseFloat(getComputedStyle(next).paddingTop);
-        layer.style.top = 'calc(100% + ' + Math.max(0, (space - gap - above) / 2) + 'px)';
-      }
     };
     span();
     addEventListener('resize', span);
