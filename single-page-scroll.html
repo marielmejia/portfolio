@@ -172,7 +172,7 @@
      palette blue. */
   #factoids { background: transparent; color: var(--ink); padding-block: 180px; } /* light: no band, dark text on the page */
   /* Background: the photo (GettyImages-1316453720, flipped) filling the section edge to edge, under a black overlay at 10% */
-  #factoids { background: linear-gradient(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.2)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; }
+  #factoids { background: linear-gradient(rgb(75 143 184 / 0.15), rgb(75 143 184 / 0.15)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; }
   #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
   @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
@@ -367,13 +367,19 @@
   /* Form fields: see-through with white strokes and white text; a missed required field still turns red */
   #contact .field input, #contact .field textarea, #contact .field select { background: transparent; border-color: rgb(255 255 255 / 0.12); color: #fff; } /* stroke: white at 12%, like the nav over the hero */
   #contact .field :user-invalid { border-color: #FF3434; }
+  /* The hints in the fields (and the dropdown before a choice is made) in white at 40% */
+  #contact .field :is(input, textarea)::placeholder { color: rgb(255 255 255 / 0.4); }
+  #contact .field select:has(option[value=""]:checked) { color: rgb(255 255 255 / 0.4); }
+  /* Submit: a white button with the dark ink text, 2px corners; light blue on hover */
+  #contact .contact-form .button { background: #fff; color: #292e37; border-radius: 2px; }
+  #contact .contact-form .button:is(:hover, :focus-visible) { background: #73b7e0; color: #292e37; }
   /* Frosted panel so the image shows through behind the text and form; fields stay solid */
   /* Inset like the News cards (the side inset), so the panel lines up with them and the image shows there.
      On phones the cards run gutter to gutter (their buttons move below), so the panel does too. */
   #contact .contact { margin: calc(180px - var(--gutter)) var(--inset-x); } /* 180px of image above and below (with the section's gutter), like the space under the News cards; the sides match the cards */
   @media (max-width: 760px) { #contact .contact { margin: 0; } }
   @media (min-width: 761px) { #contact .contact { padding: 60px; } } /* inner padding: 60px, down from the framework's 100px */
-  #contact .contact { background: rgb(0 0 0 / 0.1); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 8px; }
+  #contact .contact { background: rgb(0 0 0 / 0.18); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 8px; }
   /* The image, still (no parallax), filling the section, under a light dark-ink overlay (#292e37 at 20%) */
   #contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(41 46 55 / 0.35); } /* overlay raised from 20% to 35% */
   #contact::before {
@@ -536,29 +542,24 @@
     #bio .bio-close { color: #292e37; }
     #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #fff; }
   }
-  /* Footer, light: no background of its own, dark text, blue links; its spacing stays as it was */
-  #top > footer {
-    color: var(--ink); background: transparent; /* light: no fill, dark text on the page; the links stay blue */
-    margin: -4.5rem calc(-1 * var(--gutter)) calc(-1 * var(--gutter));
-    padding: calc(4.5rem + 2.5rem) var(--gutter) var(--gutter);
-  }
-  /* Footer, 120px tall: on the left the logo, then the copyright, Privacy Policy and Terms of Use split by thin bars; on the
-     right Website by Waterhouse. All in the section label's type (14px, regular, as written; no pill), dark at 60%. Content on the same side inset as the nav */
-  #top > footer {
-    margin-top: -4.5rem; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
-    min-height: 120px; /* starts right under Contact (the -4.5rem cancels the page's gap), so 120px is all footer */ align-items: center; gap: 1.5rem var(--gutter);
-  }
-  #top > footer { background: #292e37; color: #fff; } /* dark footer: the dark ink as the fill, edge to edge, with white text and logo */
-  footer .footer-logo img { filter: brightness(0) invert(1); }
-  @media (min-width: 761px) { #top > footer { padding-inline: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)) calc(max(var(--gutter), env(safe-area-inset-right, 0px)) + var(--inset-x)); } }
-  footer .footer-main { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
-  footer .footer-logo { display: block; line-height: 0; }
-  footer .footer-logo img { display: block; width: 63px; height: auto; }
-  footer .footer-legal, footer .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
-  footer .footer-sep { opacity: 0.4; }
-  footer :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.6; } /* all the footer text in white at 60% */
-  footer :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #73b7e0; } /* the links turn light blue on hover */
+  /* Footer content at the bottom of Contact, on its image (there's no separate footer): a 100px row lined up with the
+     panel's sides; on the left the logo, then the copyright, Privacy Policy and Terms of Use split by thin bars; on the right
+     Website by Waterhouse. Contact runs to the very bottom of the page. */
+  #contact { padding-bottom: 0; margin-bottom: calc(-1 * var(--gutter)); }
+  #contact .site-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; padding-block: 21px; gap: 1.5rem var(--gutter); min-height: 100px; color: #fff; }
+  @media (min-width: 761px) { #contact .site-foot { margin-inline: var(--inset-x); } }
+  @media (min-width: 761px) { #contact .contact { margin-bottom: 80px; } } /* 80px + the 100px row = 180px under the panel, the same as above it */
+  .site-foot .footer-main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
+  .site-foot .footer-logo { display: block; line-height: 0; }
+  .site-foot .footer-logo svg { display: block; height: 58px; width: auto; } /* the full logo, the nav's size: the mark in light blue, the name in white */
+  .site-foot .footer-logo { transform: translateY(-5px); } /* lifts the logo's bottom edge onto the text's baseline (14px type at 1.4 sits ~5px above its box's bottom) */
+  .site-foot .footer-logo .logo-mark { fill: #73b7e0; }
+  .site-foot .footer-logo .logo-word { fill: #fff; }
+  .site-foot .footer-legal, .site-foot .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
+  .site-foot .footer-sep { opacity: 0.4; }
+  .site-foot :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.4; } /* all the footer text in white at 40% */
+  .site-foot :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  .site-foot :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #73b7e0; } /* the links turn light blue on hover */
   /* Team cards: the panel that slides in on hover (or keyboard focus) is the link blue instead of the dark ink */
   /* The rule under the tabs carries on to the right edge of the photo grid (above phone width, where the tabs sit in a row) */
   @media (min-width: 761px) {
@@ -749,18 +750,18 @@
         <p class="form-note" id="form-note" role="status"></p>
       </form>
     </div>
+    <div class="site-foot">
+      <!-- Left: the logo, then the copyright and the legal links. Right: the site credit. Placeholder links: swap each # for the real page -->
+      <div class="footer-main">
+        <a class="footer-logo" href="#top" aria-label="Airfield Bio, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 110" fill="currentColor" aria-hidden="true" focusable="false"><path class="logo-word" d="M197.8,82c-2.4-3.8-6.4-6.4-11.6-6.4-8.7,0-15.2,7.1-15.2,17.2s6.4,17.2,15.2,17.2,9.2-2.5,11.6-6.2v5.5h6.8v-44.7h-6.8V82ZM187.7,103.6c-5.7,0-9.9-4.4-9.9-10.8s4.1-10.7,9.9-10.7,10.1,4.4,10.1,10.7S193.4,103.6,187.7,103.6ZM158.5,64.7h6.8v44.6h-6.8V64.7ZM136.2,75.6c-10,0-17.1,7.3-17.1,17.3s7.2,17.1,17.2,17.1,13.3-3.4,15.9-10.8h-7c-1.6,3.2-4.9,4.9-8.9,4.9s-9.7-3.4-10.3-9.4h26.9C153.5,83.8,146.8,75.6,136.2,75.6ZM126.4,89.2c1.1-4.5,4.6-7.7,9.8-7.7s8.4,3.2,9.4,7.7H126.4ZM106.6,76.3h6.8v33h-6.8V76.3ZM113.9,68.6c0,2.2-1.7,3.9-4,3.9s-4-1.7-4-3.9,1.7-3.8,4-3.8S113.9,66.4,113.9,68.6ZM45.4,76.3h6.7v33h-6.7V76.3ZM52.8,68.6c0,2.2-1.7,3.9-4.1,3.9s-4-1.7-4-3.9,1.8-3.8,4-3.8S52.8,66.4,52.8,68.6ZM95.5,62.2c2.6,0,5.5.5,7.6,1.4l-1.3,5.7-.9-.3c-1.6-.5-3.2-.7-4.6-.7-4.8,0-6.9,2.7-6.9,7.8v.2h12.3v6.4h-12.3v26.7h-6.9v-33.6C82.5,66.7,88.4,62.2,95.5,62.2ZM73.8,76.3h3.9v6.1h-3.1c-4.8,0-6.9,2.7-6.9,7.8v19.1h-6.8v-19.4C60.8,80.8,66.7,76.3,73.8,76.3ZM16.3,67.3L0,109.3h7.2l2.9-7.7h20.9l3,7.7h7.2l-16.3-42H16.3ZM12.6,95.2l8-21.2,8,21.2H12.6ZM232.9,89.2c-2.5,0-4.7,1-6.2,2.8v-10h-4.7v27.3h4.7v-2.4c1.5,1.8,3.7,2.8,6.2,2.8,5.3,0,9.1-4.3,9.1-10.3S238.2,89.2,232.9,89.2ZM237.3,99.4c0,3.4-2.2,5.8-5.2,5.8s-5.5-2.4-5.5-5.8,2.3-5.7,5.5-5.7S237.3,96.1,237.3,99.4ZM250.7,83.8c0,1.7-1.2,2.9-2.9,2.9s-2.9-1.3-2.9-2.9,1.3-2.7,2.9-2.7S250.7,82.2,250.7,83.8ZM245.5,89.6h4.6v19.7h-4.6V89.6ZM263.8,89.2c-5.7,0-10.2,4.5-10.2,10.2s4.5,10.3,10.2,10.3,10.2-4.4,10.2-10.3S269.6,89.2,263.8,89.2ZM263.8,105.2c-3.2,0-5.5-2.4-5.5-5.8s2.3-5.7,5.5-5.7,5.5,2.4,5.5,5.7S267,105.2,263.8,105.2Z"/><path class="logo-mark" d="M210.6,26.7v20.8h-12.8v-20.8c0-33.4-39.9,8.1-8,8.1h3.2v12.5c-1.1.2-2.1.2-3.2.2-11.5,0-20.8-9.3-20.8-20.8s9.3-20.8,20.8-20.8,20.8,9.3,20.8,20.8H210.6Z"/><path class="logo-mark" d="M257,45.5c-.9-9.3-8.2-17-17.4-18.5-2.1-.3-4.2-.3-6.2,0v12.6h3.1c31.9,0-8,41.4-8,8V0c-7.2,0-13,5.8-13,13v34.6h0c0,11.5,9.3,20.8,20.8,20.8C248.5,68.4,258.2,57.9,257,45.5Z"/></svg></a>
+        <p class="footer-legal">
+          <span>© 2026 Airfield Bio, Inc.</span><span class="footer-sep" aria-hidden="true">|</span><a href="#">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="#">Terms of Use</a>
+        </p>
+      </div>
+      <p class="footer-credit"><a href="#">Website by Waterhouse</a></p>
+    </div>
   </section>
 
-  <footer>
-    <!-- Left: the logo, then the copyright and the legal links. Right: the site credit. Placeholder links: swap each # for the real page -->
-    <div class="footer-main">
-      <a class="footer-logo" href="#top" aria-label="Airfield Bio, back to top"><img src="work/logo%20footer.svg" width="63" height="50" alt=""></a>
-      <p class="footer-legal">
-        <span>© 2026 Airfield Bio, Inc.</span><span class="footer-sep" aria-hidden="true">|</span><a href="#">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="#">Terms of Use</a>
-      </p>
-    </div>
-    <p class="footer-credit"><a href="#">Website by Waterhouse</a></p>
-  </footer>
 </div>
 
 <dialog class="bio" id="bio" aria-labelledby="bio-name" tabindex="-1" autofocus>
@@ -874,13 +875,14 @@
   }
   addEventListener('scroll', updatePinbar, { passive: true });
   addEventListener('resize', updatePinbar);
-  // Hide on the way down, show on the way up; always shown at the very top. It hides on the first scroll down,
+  // Hide on the way down, show on the way up; always shown at the very top and at the very bottom. It hides on the first scroll down,
   // even inside the hero (it used to wait until you'd scrolled one bar's height, 118px). Small moves
   // (under 6px) are ignored so the bar doesn't flicker on a trackpad's jitter.
   let lastY = scrollY;
   addEventListener('scroll', () => {
     const y = scrollY, dy = y - lastY;
-    if (y <= 0) pinbar.classList.remove('nav-hidden');
+    const atEnd = y + innerHeight >= document.documentElement.scrollHeight - 2; // reached the bottom of the page: show it there too
+    if (y <= 0 || atEnd) pinbar.classList.remove('nav-hidden');
     else if (dy > 6) pinbar.classList.add('nav-hidden');
     else if (dy < -6) pinbar.classList.remove('nav-hidden');
     else return;
@@ -1316,7 +1318,7 @@
   }
 
   if ('IntersectionObserver' in window && motionOK()) {
-    const skip = '#hero, footer, [data-reveal-01], .pinbar, dialog, option, .form-note, .person-photo, .split-img, details:not([open]) > :not(summary), .detail-body[hidden], .acc-toggle, .contact-form'; // image boxes, closed accordion text, the accordion labels and the form stay put
+    const skip = '#hero, .site-foot, [data-reveal-01], .pinbar, dialog, option, .form-note, .person-photo, .split-img, details:not([open]) > :not(summary), .detail-body[hidden], .acc-toggle, .contact-form'; // image boxes, closed accordion text, the accordion labels and the form stay put
     // (a label sits in its accordion's clipped box: pushed 40px down to wait, it can be hidden from the observer and never come back)
     const blocks = new Set();
     const walker = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT,
