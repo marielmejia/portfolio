@@ -83,19 +83,19 @@
      the next over 3 (18 seconds round). Visitors who prefer reduced motion keep the light blue. */
   @keyframes hero-tint {
     0%, 16.667%      { background-color: #4496ce; } /* blue (was #75b1db) */
-    33.333%, 50%     { background-color: #fcbd1e; } /* yellow (was #fdcf5a) */
-    66.667%, 83.333% { background-color: #8f6bef; } /* purple (was #b9a2f5) */
+    33.333%, 50%     { background-color: #b5179e; } /* magenta (was yellow #fcbd1e) */
+    66.667%, 83.333% { background-color: #733ba1; } /* purple (was #8f6bef) */
     100%      { background-color: #4496ce; }
   }
   /* "ingenuity" in the headline runs the same loop in step with the tint, in deeper shades of the three colors so
      it stands out from the tinted background */
   @keyframes hero-word {
-    0%, 16.667%      { color: #004c95; } /* deep blue */
+    0%, 16.667%      { color: #1e60a9; } /* blue (was deep blue #004c95) */
     33.333%, 50%     { color: #b07a00; } /* amber */
-    66.667%, 83.333% { color: #6449cc; } /* deep purple */
-    100%      { color: #004c95; }
+    66.667%, 83.333% { color: #733ba1; } /* purple (was deep purple #6449cc) */
+    100%      { color: #1e60a9; }
   }
-  #hero h1 strong { color: #004c95; }
+  #hero h1 strong { color: #1e60a9; }
   /* Headline on load: "A breath of fresh" slides in from the left all together, then "ingenuity" slides up */
   #hero h1 .hl-in, #hero h1 .hl-up { display: inline-block; }
   #hero h1 .hl-in { color: #3d424b; } /* "A breath of fresh" */
@@ -179,19 +179,18 @@
   /* the statement stays put at the top of its column (no longer sticky as the cards scroll past) */
   .fs-statement { position: static; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; font-weight: 200; } /* a narrower measure: at most 416px of text */
   .fs-list { display: grid; gap: var(--gutter); overflow-x: clip; overflow-clip-margin: 0; } /* cards sliding in from the side don't widen the page */
-  .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; background: rgb(0 0 0 / 0.2); color: #fff; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color 0.5s ease, color 0.5s ease; } /* at rest: white text on black at 20%, blurring the photo behind (like the Contact panel) */
-  /* Highlight: each card takes one of the hero's three color pairs, the tint as its fill and the matching deeper
-     shade (the one "ingenuity" cycles through) for its text: blue, then yellow, then purple */
-  .fs-card:nth-child(3n + 1).is-active { background: #75b1db; color: #004c95; }
-  .fs-card:nth-child(3n + 2).is-active { background: #fdcf5a; color: #b07a00; }
-  .fs-card:nth-child(3n + 3).is-active { background: #b9a2f5; color: #6449cc; }
+  .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; color: #fff; } /* each card keeps its solid color the whole time, as it slides in and after; white text, no blur */
+  /* Each card has its own solid fill, in order down the column */
+  .fs-card:nth-child(3n + 1) { background: #733ba1; } /* purple, magenta, blue */
+  .fs-card:nth-child(3n + 2) { background: #b5179e; }
+  .fs-card:nth-child(3n + 3) { background: #4261ed; }
   .fs-card > p { margin: 0; max-width: none; }
   .fs-card .h1 { font: 400 clamp(3.3125rem, calc(11vw + 0.3125rem), 6.5625rem)/1 var(--font); letter-spacing: -0.04em; color: inherit; font-variant-numeric: tabular-nums; }
-  .fs-card .h1 + p { padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); } /* the dark text at 12%, or the card's deep shade when it's lit */
+  .fs-card .h1 + p { padding-top: 1rem; border-top: 1px solid rgb(0 0 0 / 0.12); } /* black at 12% */
   @media (prefers-reduced-motion: no-preference) {
     /* the script sets --slide from 1 (card entering at the bottom of the screen) to 0 (card reaching the 45% line) */
     /* 280px of travel, and a short trailing ease so the card glides after the scroll rather than locking to it */
-    .fs-card { transform: translateX(calc(var(--slide, 0) * 280px)); opacity: calc(1 - var(--slide, 0)); transition: background-color 0.5s ease, color 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
+    .fs-card { transform: translateX(calc(var(--slide, 0) * 280px)); opacity: calc(1 - var(--slide, 0)); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
   }
   @media (max-width: 760px) {
     #factoids { padding-block: 100px; }
@@ -202,7 +201,7 @@
   /* Science: two columns on the side inset. Left: label, headline, two paragraphs and an accordion like About's.
      Right: an image that fills the column's height */
   #science > .sci-cols { padding-inline: var(--inset-x); } /* only the columns: the pixel divider under them runs edge to edge */
-  #science { padding-bottom: 80px; } /* clear space between the image and the pixel divider */
+  #science { padding-bottom: 160px; } /* clear space between the image and the pixel divider */
   .sci-cols { display: grid; grid-template-columns: minmax(0, 1fr) calc(40% - 2 * var(--gutter)); /* copy takes 60%, the image 40% */ gap: calc(2 * var(--gutter)); align-items: stretch; }
   .sci-copy { display: grid; gap: 1.5rem; align-content: center; justify-items: start; }
   .sci-copy > * { margin: 0; }
@@ -218,12 +217,12 @@
      of different sizes and positions, blurred so they melt into one */
   #science, #news {
     --glow-blob:
-      radial-gradient(34% 22% at 38% 44%, rgb(117 177 219 / 0.32), rgb(117 177 219 / 0)),
-      radial-gradient(24% 32% at 67% 61%, rgb(117 177 219 / 0.27), rgb(117 177 219 / 0)),
-      radial-gradient(22% 13% at 63% 24%, rgb(117 177 219 / 0.22), rgb(117 177 219 / 0)),
-      radial-gradient(17% 25% at 22% 71%, rgb(117 177 219 / 0.19), rgb(117 177 219 / 0)),
-      radial-gradient(15% 11% at 82% 38%, rgb(117 177 219 / 0.17), rgb(117 177 219 / 0)),
-      radial-gradient(21% 13% at 47% 82%, rgb(117 177 219 / 0.18), rgb(117 177 219 / 0));
+      radial-gradient(34% 22% at 38% 44%, rgb(115 183 224 / 0.32), rgb(115 183 224 / 0)),
+      radial-gradient(24% 32% at 67% 61%, rgb(115 183 224 / 0.27), rgb(115 183 224 / 0)),
+      radial-gradient(22% 13% at 63% 24%, rgb(115 183 224 / 0.22), rgb(115 183 224 / 0)),
+      radial-gradient(17% 25% at 22% 71%, rgb(115 183 224 / 0.19), rgb(115 183 224 / 0)),
+      radial-gradient(15% 11% at 82% 38%, rgb(115 183 224 / 0.17), rgb(115 183 224 / 0)),
+      radial-gradient(21% 13% at 47% 82%, rgb(115 183 224 / 0.18), rgb(115 183 224 / 0));
   }
   .sci-glow::before, #news::before { filter: blur(80px); }
   #science { overflow-x: clip; isolation: isolate; } /* the glow sits behind the copy, but above the section's own fill */
@@ -263,7 +262,7 @@
   @media (min-width: 761px) { .pinbar-logo { left: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)); } }
   .pinbar-logo svg { display: block; height: 58px; width: auto; }
   /* Light nav: the full-color logo (blue mark, slate wordmark), as in Airfield_Bio_Logo.svg. Over dark bands, and in dark mode, it stays one color with the text. */
-  .pinbar.on-light .logo-mark { fill: #75b1db; }
+  .pinbar.on-light .logo-mark { fill: #73b7e0; }
   .pinbar.on-light .logo-word { fill: #474c55; }
   .pinbar.over-hero { color: #fff; --nav-line: rgb(255 255 255 / 0.2); } /* very top of the hero: logo and links all in white, like the hero type */
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pinbar.on-light :is(.logo-mark, .logo-word) { fill: currentColor; } }
@@ -280,7 +279,7 @@
   /* The open menu: the full-color logo in its top left, opposite Close */
   #menu .menu-logo { display: block; line-height: 0; }
   #menu .menu-logo svg { display: block; height: 58px; width: auto; }
-  #menu .menu-logo .logo-mark { fill: #75b1db; }
+  #menu .menu-logo .logo-mark { fill: #73b7e0; }
   #menu .menu-logo .logo-word { fill: #474c55; }
   /* The open menu lines up with the bar under it: the logo in the same spot as the bar's logo (30px down, the same
      distance in from the left), Close where the Menu button sits, and the links between those two edges */
@@ -407,20 +406,20 @@
      screens), the same blue and strength as the Focus and News glows. Drawn as a gradient with a long, eased falloff
      rather than a blurred shape, so the band's own edges contain it. */
   #team { position: relative; } /* Team gets the same glow */
-  /* Team on a solid #75b1db band that runs the full screen width (painted out past the section's sides with a clipped
+  /* Team on a solid #73b7e0 band that runs the full screen width (painted out past the section's sides with a clipped
      shadow, so the layout stays put), with 200px of the band above and below the content */
-  #team { background: #75b1db; box-shadow: 0 0 0 100vmax #75b1db; clip-path: inset(0 -100vmax); padding-block: 200px; }
+  #team { background: #73b7e0; box-shadow: 0 0 0 100vmax #73b7e0; clip-path: inset(0 -100vmax); padding-block: 200px; }
   #pipeline-section::after, #team::after {
     content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none;
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
     right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
     background: radial-gradient(min(1800px, 135vw) min(400px, 30vw) at 50% 50%,
-      rgb(117 177 219 / 0.32), rgb(117 177 219 / 0.26) 25%, rgb(117 177 219 / 0.15) 55%, rgb(117 177 219 / 0.05) 80%, rgb(117 177 219 / 0));
+      rgb(115 183 224 / 0.32), rgb(115 183 224 / 0.26) 25%, rgb(115 183 224 / 0.15) 55%, rgb(115 183 224 / 0.05) 80%, rgb(115 183 224 / 0));
   }
   /* Pipeline's oval is shorter: 3600 × 700px instead of 800px tall (same width, color and falloff) */
   #pipeline-section::after {
     background: radial-gradient(min(1800px, 135vw) min(350px, 26vw) at 50% 50%,
-      rgb(117 177 219 / 0.32), rgb(117 177 219 / 0.26) 25%, rgb(117 177 219 / 0.15) 55%, rgb(117 177 219 / 0.05) 80%, rgb(117 177 219 / 0));
+      rgb(115 183 224 / 0.32), rgb(115 183 224 / 0.26) 25%, rgb(115 183 224 / 0.15) 55%, rgb(115 183 224 / 0.05) 80%, rgb(115 183 224 / 0));
   }
   @media (min-width: 761px) {
     #pipeline-section .pipeline { padding-inline: var(--inset-x); }
@@ -442,6 +441,10 @@
   #pipeline .pl-item:last-child { border-radius: 0 0 10px 10px; }
   #pipeline .pl-slot { background: rgb(99 102 106 / 0.12); } /* the empty track of each progress bar: #63666a at 12% */
   #pipeline .pl-slot::after { background: var(--link); } /* the filled part of each progress bar, in the link blue */
+  #pipeline .pl-group-rows > .pl-row:nth-child(2) .pl-slot::after { background: #b5179e; } /* the second bar (Asthma) in magenta */
+  /* Program name and its plus in the dark ink, turning light blue when the row is hovered or focused */
+  #pipeline .pl-program { color: var(--ink); transition: color 0.2s ease; }
+  #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: #73b7e0; }
   #pipeline .pl-target, #pipeline .pl-milestone { font-size: 1.125rem; line-height: 1.4; } /* like Indication */
   #pipeline .pl-date { display: block; } /* the date always takes the second line */
   @media (max-width: 760px) {
@@ -490,14 +493,23 @@
   [data-reveal-01] .line-mask, [data-reveal-01] .word-mask, [data-reveal-01] .char-mask { overflow: clip; overflow-clip-margin: 0.06em; }
   [data-reveal-01] .line-mask > *, [data-reveal-01] .word-mask > *, [data-reveal-01] .char-mask > * { padding-bottom: 0.18em; will-change: transform; }
   [data-reveal-01] .line-mask > * { white-space: nowrap; } /* each split line was measured as one line; keep it one line, or a near-full line wraps inside its mask */
-  /* Bio overlay: the Pipeline band's light blue (#ecf2f5, solid), so it reads the same; dark mode keeps its own */
-  #bio { background: #ecf2f5; }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #bio { background: var(--bg); } }
-  :root[data-theme="dark"] #bio { background: var(--bg); }
-  /* Bio overlay close: a thinner 1px box and X in the dark gray, turning the light blue on hover */
-  #bio .bio-close { border-width: 1px; color: #474c55; transition: color 0.2s ease; }
+  /* Bio overlay: translucent black over the page, which shows through blurred; white text, in light and dark mode alike */
+  /* (the tint and blur sit on the backdrop, not the panel, so the panel can hold Previous / Next fixed to the screen) */
+  #bio::backdrop { background: rgb(0 0 0 / 0.6); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+  #bio {
+    background: transparent;
+    --ink: #fff; --muted: rgb(255 255 255 / 0.6); --rule: rgb(255 255 255 / 0.2); --line: rgb(255 255 255 / 0.1); --link: #fff;
+    color: var(--ink);
+  }
+  /* Bio overlay close: a thinner 1px box and X in white, turning the light blue on hover */
+  #bio .bio-close { border-width: 1px; color: #fff; transition: color 0.2s ease; }
   #bio .bio-close .acc-icon { stroke-width: 1; }
-  #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #75b1db; }
+  #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #73b7e0; }
+  /* Previous / Next: arrowheads only, each in a box like Close (1px white square, 10px around the icon), light blue on hover */
+  #bio .bio-nav button { display: grid; place-items: center; padding: 10px; border: 1px solid currentColor; color: #fff; transition: color 0.2s ease; }
+  #bio .bio-nav button:is(:hover, :focus-visible) { color: #73b7e0; }
+  #bio .bio-nav .ar { width: 1.4em; height: 1.4em; margin: 0; stroke-width: 1; stroke-linecap: butt; }
+  #bio .bio-nav button:is(:hover, :focus-visible) .ar { transform: none; }
   /* Team bio, flipped: the name, title and bio fill the wide left column. The narrow right column holds
      Previous / Next in the top row, level with the bottom of the title, and the photo under the rule, a square as
      wide as the column. Close sits in the top right, over Next. Phones keep their one column. */
@@ -508,10 +520,21 @@
     #bio .bio-rule { margin-inline: calc(-1 * var(--bio-x)); } /* the rule still runs edge to edge */
     #bio .bio-head { grid-column: 1; padding-left: 0; padding-right: 64px; }
     #bio .bio-body { display: contents; } /* its text and its links go to separate cells */
-    #bio .bio-text { grid-column: 1; grid-row: 3; padding-right: 64px; }
-    #bio .bio-nav { grid-column: 2; grid-row: 1; align-self: end; margin: 0; padding-top: 0; border-top: 0; }
+    #bio .bio-main { grid-column: 1; grid-row: 3; padding-right: 64px; }
+    /* Previous / Next outside the container, each centered in the 10% margin on its side, at the screen's vertical middle */
+    #bio .bio-nav {
+      position: fixed; top: 50%; left: 0; right: 0; transform: translateY(-50%); z-index: 1;
+      padding: 0 calc(5% - 23px); margin: 0; border-top: 0; pointer-events: none;
+    }
+    #bio .bio-nav button { pointer-events: auto; }
     #bio .bio-photo { grid-column: 2; grid-row: 3; align-self: start; justify-self: stretch; width: 100%; height: auto; aspect-ratio: 1 / 1; } /* a square the full width of the column, whatever the screen height */
     #bio .bio-close { position: absolute; top: 25px; right: var(--bio-x); } /* on the right edge of the content, over Next */
+    /* The content sits in a centered container 80% of the window wide; the overlay's color still fills the screen */
+    #bio .bio-inner { --bio-x: 64px; width: 80%; margin-inline: auto; background: #73b7e0; } /* light blue, with 64px inside its sides */
+    /* All its text in the dark ink (the title too), with a dark rule and a dark Close; Previous / Next, out on the black, stay white */
+    #bio .bio-inner { --ink: #292e37; --muted: #292e37; --rule: rgb(41 46 55 / 0.2); --line: rgb(41 46 55 / 0.1); color: var(--ink); }
+    #bio .bio-close { color: #292e37; }
+    #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #fff; }
   }
   /* Footer, light: no background of its own, dark text, blue links; its spacing stays as it was */
   #top > footer {
@@ -535,7 +558,7 @@
   footer .footer-sep { opacity: 0.4; }
   footer :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.6; } /* all the footer text in white at 60% */
   footer :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #75b1db; } /* the links turn light blue on hover */
+  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #73b7e0; } /* the links turn light blue on hover */
   /* Team cards: the panel that slides in on hover (or keyboard focus) is the link blue instead of the dark ink */
   /* The rule under the tabs carries on to the right edge of the photo grid (above phone width, where the tabs sit in a row) */
   @media (min-width: 761px) {
@@ -545,6 +568,11 @@
   /* Contact: the LinkedIn icon under "Follow us on", 24px, in the link color, a touch lighter on hover */
   .contact-list .social-link { display: inline-flex; margin-top: 0.25rem; transition: opacity 0.2s ease; }
   .contact-list .social-link:hover { opacity: 0.75; }
+  /* Bio overlay: a CONNECT label and the same LinkedIn icon (24px, in the text color) after the bio */
+  #bio .bio-connect { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+  #bio .bio-connect .label { color: inherit; }
+  #bio .bio-connect .social-link { display: inline-flex; color: inherit; transition: opacity 0.2s ease; }
+  #bio .bio-connect .social-link:hover { opacity: 0.75; }
   /* 8px rounded corners on every team photo (the grid and the bio overlay) and on the factoid boxes */
   .person-photo, .bio-photo, .fs-card { border-radius: 8px; }
   /* No card and no hover panel: the photo, name and title sit on the page, the name and title flush with the photo's
@@ -560,7 +588,7 @@
   /* Rollover: a soft blue gradient rises from the bottom of the photo and fades to clear 40% of the way up */
   #team .person-photo::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(to top, rgb(117 177 219 / 0.75), rgb(117 177 219 / 0.3) 20%, rgb(117 177 219 / 0) 40%);
+    background: linear-gradient(to top, rgb(115 183 224 / 0.75), rgb(115 183 224 / 0.3) 20%, rgb(115 183 224 / 0) 40%);
   }
   #team .person:is(:hover, :focus-visible) .person-photo::after { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { #team .person-photo::after { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
@@ -696,9 +724,7 @@
           <p class="h2">Reach out and<br>let’s connect.</p>
         </div>
         <dl class="contact-list">
-          <div><dt class="label">General inquiries</dt><dd><a href="mailto:info@example.com">info@example.com</a></dd></div>
-          <div><dt class="label">New client conversations</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd></div>
-          <div><dt class="label">Address</dt><dd><address>1234 Street Name, Suite 000<br>City, ST 00000</address></dd></div>
+          <div><dt class="label">Address</dt><dd><address>255 Main Street, 5th Floor<br>Cambridge, MA 02142</address></dd></div>
           <!-- Placeholder link: swap # for the company's LinkedIn page -->
           <div><dt class="label">Follow us on</dt><dd><a class="social-link" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></dd></div>
         </dl>
@@ -749,10 +775,14 @@
     </div>
     <hr class="bio-rule">
     <div class="bio-body">
-      <p class="bio-text" id="bio-text"></p>
+      <div class="bio-main">
+        <p class="bio-text" id="bio-text"></p>
+        <!-- Placeholder link: swap # for the person's LinkedIn profile -->
+        <div class="bio-connect"><span class="label">Connect</span><a class="social-link" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></div>
+      </div>
       <div class="bio-nav">
-        <button type="button" id="bio-prev"><svg class="ar l" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L5 8L11 14"/></svg>Previous</button>
-        <button type="button" id="bio-next">Next<svg class="ar r" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg></button>
+        <button type="button" id="bio-prev" aria-label="Previous"><svg class="ar l" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L5 8L11 14"/></svg></button>
+        <button type="button" id="bio-next" aria-label="Next"><svg class="ar r" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg></button>
       </div>
     </div>
   </div>
@@ -1574,28 +1604,36 @@
   }
   function pixelDivider(pipeline) {
     const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.7)', spread = 3; // white at 70%, like the Pipeline chart, against the #ecf2f5 page
-    const gap = 90; // the strip's height, at every screen size: it fills the top half of the 180px space under the section
+    const rows = 4; // a fixed 10 × 4 grid, so the whole strip scales with its width
     pipeline.style.position = 'relative';
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     Object.assign(layer.style, {
-      position: 'absolute', top: '100%', height: gap + 'px', zIndex: 1, // 1: over News, whose own band would otherwise paint over it
-      pointerEvents: 'none', padding: 0 // Team pads its children in by the side inset; the strip opts out so its pixels run the full width
+      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0,
+      display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`
     });
     pipeline.append(layer);
-    // span the screen exactly, edge to edge, however far in the section's own box sits
+    // Not full width: the strip lines up with the Pipeline chart's content (its left and right edges), and its height
+    // follows its width so each pixel keeps its flat shape (15% as tall as it is wide)
+    const chart = document.getElementById('pipeline');
     const span = () => {
-      const left = pipeline.getBoundingClientRect().left + parseFloat(getComputedStyle(pipeline).borderLeftWidth || 0);
-      Object.assign(layer.style, { left: -left + 'px', right: 'auto', width: document.documentElement.clientWidth + 'px' });
+      const box = (chart || pipeline).getBoundingClientRect(), cs = getComputedStyle(chart || pipeline);
+      const left = box.left + parseFloat(cs.paddingLeft) - pipeline.getBoundingClientRect().left - parseFloat(getComputedStyle(pipeline).borderLeftWidth || 0);
+      const width = box.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const height = (width / columns) * aspect * rows;
+      Object.assign(layer.style, { left: left + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
+      // 160px clear under the strip before the Pipeline band, matching the 160px above it (the 4.5rem is the page's own gap)
+      const next = document.getElementById('pipeline-section');
+      if (next) next.style.marginTop = `calc(${height + 160}px - 4.5rem)`;
     };
     span();
     addEventListener('resize', span);
-    const rows = Math.max(1, Math.round(gap / ((layer.offsetWidth / columns) * aspect)));
-    Object.assign(layer.style, { display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)` });
     const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    // About a third of the pixels, picked at random on each page load, are a pale blue (#CFE5F2, at the same 70%); the rest stay white
+    const accents = ['rgb(207 229 242 / 0.7)']; // #CFE5F2
     const cells = Array.from({ length: rows * columns }, () => {
       const cell = document.createElement('span');
-      cell.style.background = color;
+      cell.style.background = Math.random() < 0.35 ? accents[Math.floor(Math.random() * accents.length)] : color;
       layer.append(cell);
       return cell;
     });
