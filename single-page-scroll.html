@@ -318,6 +318,13 @@
     #news::before { opacity: 0; transform: translate(-100%, -50%); transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 1.8s ease; }
     #news.glow-in::before { opacity: 1; transform: translate(-50%, -50%); }
   }
+  /* The Airfield mark as a watermark (work/watermark.svg, in the page's #ecf2f5) against the screen's left edge, centered
+     top to bottom, over the glow and under the cards */
+  #news::after {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    top: 50%; left: 0; width: min(580px, 60vw); aspect-ratio: 580 / 500; transform: translateY(-50%);
+    background: url("work/watermark.svg") 0 50% / contain no-repeat;
+  }
   #news .news-intro .section-head { margin-bottom: 2.5rem; } /* space above the cards when they stack under it (phones) */
   /* Two columns above phone width: the section label in the left third, the cards stacked in the right two
      thirds (in from the right edge by the side inset) */
@@ -364,7 +371,7 @@
   @media (min-width: 761px) { #contact .contact { padding: 60px; } } /* inner padding: 60px, down from the framework's 100px */
   #contact .contact { background: rgb(0 0 0 / 0.1); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 8px; }
   /* The image, still (no parallax), filling the section, under a light dark-ink overlay (#292e37 at 20%) */
-  #contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(41 46 55 / 0.2); }
+  #contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(41 46 55 / 0.35); } /* overlay raised from 20% to 35% */
   #contact::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: url("work/Astral%20-%2014%201.jpg") 50% 50% / cover no-repeat;
@@ -499,10 +506,21 @@
     margin: -4.5rem calc(-1 * var(--gutter)) calc(-1 * var(--gutter));
     padding: calc(4.5rem + 2.5rem) var(--gutter) var(--gutter);
   }
-  /* Footer links on the right, in the small label style (12.5px caps, like the copyright) and the link blue, 2rem apart (wrapping on narrow screens) */
-  footer .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; }
-  footer .footer-links a { color: var(--link); text-decoration: none; font: 400 0.78125rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; transition: opacity 0.2s ease; }
-  footer .footer-links a:hover { opacity: 0.75; }
+  /* Footer, 120px tall: on the left the logo, then the copyright, Privacy Policy and Terms of Use split by thin bars; on the
+     right Website by Waterhouse. All in the section label's type (14px, regular, as written; no pill), dark at 60%. Content on the same side inset as the nav */
+  #top > footer {
+    margin-top: -4.5rem; padding: 0 max(var(--gutter), env(safe-area-inset-right, 0px)) 0 max(var(--gutter), env(safe-area-inset-left, 0px));
+    min-height: 120px; /* starts right under Contact (the -4.5rem cancels the page's gap), so 120px is all footer */ align-items: center; gap: 1.5rem var(--gutter);
+  }
+  @media (min-width: 761px) { #top > footer { padding-inline: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)) calc(max(var(--gutter), env(safe-area-inset-right, 0px)) + var(--inset-x)); } }
+  footer .footer-main { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+  footer .footer-logo { display: block; line-height: 0; }
+  footer .footer-logo img { display: block; width: 63px; height: auto; }
+  footer .footer-legal, footer .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
+  footer .footer-sep { opacity: 0.4; }
+  footer :is(.footer-legal, .footer-credit) { color: var(--ink); opacity: 0.6; } /* all the footer text in the dark ink at 60% */
+  footer :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  footer :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: var(--link); } /* the links turn blue on hover */
   /* Team cards: the panel that slides in on hover (or keyboard focus) is the link blue instead of the dark ink */
   /* The rule under the tabs carries on to the right edge of the photo grid (above phone width, where the tabs sit in a row) */
   @media (min-width: 761px) {
@@ -690,13 +708,14 @@
   </section>
 
   <footer>
-    <span class="label">© 2026 Airfield Bio, Inc.</span>
-    <!-- Placeholder links: swap each # for the real page -->
-    <nav class="footer-links" aria-label="Legal">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
-      <a href="#">Site by Waterhouse</a>
-    </nav>
+    <!-- Left: the logo, then the copyright and the legal links. Right: the site credit. Placeholder links: swap each # for the real page -->
+    <div class="footer-main">
+      <a class="footer-logo" href="#top" aria-label="Airfield Bio, back to top"><img src="work/logo%20footer.svg" width="63" height="50" alt=""></a>
+      <p class="footer-legal">
+        <span>© 2026 Airfield Bio, Inc.</span><span class="footer-sep" aria-hidden="true">|</span><a href="#">Privacy Policy</a><span class="footer-sep" aria-hidden="true">|</span><a href="#">Terms of Use</a>
+      </p>
+    </div>
+    <p class="footer-credit"><a href="#">Website by Waterhouse</a></p>
   </footer>
 </div>
 
@@ -981,6 +1000,9 @@
       { name: 'Name Surname', role: 'Co-Founder', bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.' }
     ]
   };
+
+  // Placeholder portraits (work/portrait placeholder 1–4.jpg), repeated in turn across every group until real photos come in
+  Object.values(team).forEach(list => list.forEach((p, i) => { if (!p.photo) p.photo = `work/portrait%20placeholder%20${i % 4 + 1}.jpg`; }));
 
   const groups = Object.keys(team);
   const tabs = document.getElementById('team-tabs');
