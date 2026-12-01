@@ -7,10 +7,10 @@
 <link rel="stylesheet" href="https://use.typekit.net/ndd8ihl.css"> <!-- DM Sans (Adobe Fonts kit) -->
 <link rel="stylesheet" href="clean-modern-scroll.css">
 <style>
-  /* Side inset shared by every section: fluid from 60px on a 768px tablet up to 200px at 1680px and wider */
-  :root { --inset-x: clamp(60px, calc(15.35vw - 57.9px), 200px); }
+  /* Side inset shared by every section: fluid from 60px on a 768px tablet up to 160px at 1680px and wider */
+  :root { --inset-x: clamp(60px, calc(10.965vw - 24.2px), 160px); }
   /* Laptops, tablets and phones (up to 1440px wide): half that inset */
-  @media (max-width: 1440px) { :root { --inset-x: calc(clamp(60px, calc(15.35vw - 57.9px), 200px) / 2); } }
+  @media (max-width: 1440px) { :root { --inset-x: calc(clamp(60px, calc(10.965vw - 24.2px), 160px) / 2); } }
   /* 180px between the content sections (.wrap already spaces them 4.5rem) */
   .wrap > section + section { margin-top: calc(180px - 4.5rem); }
   #pipeline-section { margin-top: calc(180px + 80px - 4.5rem); } /* 80px more above Pipeline, between the pixel transition above it and its label */
@@ -532,7 +532,7 @@
      Previous / Next in the top row, level with the bottom of the title, and the photo under the rule, a square as
      wide as the column. Close sits in the top right, over Next. Phones keep their one column. */
   @media (min-width: 761px) {
-    /* both side edges match the homepage's (the page gutter plus the side inset: 181px on a 1400px screen);
+    /* both side edges match the homepage's (the page gutter plus the side inset: about 89px on a 1400px screen);
        the columns split the width 60/40 */
     #bio .bio-inner { --bio-x: calc(var(--gutter) + var(--inset-x)); grid-template-columns: minmax(0, 60fr) minmax(0, 40fr); position: relative; padding-inline: var(--bio-x); }
     #bio .bio-rule { margin-inline: calc(-1 * var(--bio-x)); } /* the rule still runs edge to edge */
@@ -609,14 +609,7 @@
     background: linear-gradient(to top, rgb(115 183 224 / 0.75), rgb(115 183 224 / 0.3) 20%, rgb(115 183 224 / 0) 40%);
   }
   #team .person:is(:hover, :focus-visible) .person-photo::after { opacity: 1; }
-  /* ...and a layer over the photo (under the blue) turns it black and white */
-  #team .person-photo::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0;
-    -webkit-backdrop-filter: grayscale(1); backdrop-filter: grayscale(1);
-  }
-  #team .person-photo::after { z-index: 2; }
-  #team .person:is(:hover, :focus-visible) .person-photo::before { opacity: 1; }
-  @media (prefers-reduced-motion: no-preference) { #team .person-photo::after, #team .person-photo::before { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
+  @media (prefers-reduced-motion: no-preference) { #team .person-photo::after { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
 </style>
 
 <div class="topbar pinbar" id="pinbar">
