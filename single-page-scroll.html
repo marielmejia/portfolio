@@ -102,9 +102,11 @@
   #hero .hero-side p { color: #3d424b; } /* the subhead, solid in the same gray */
   /* "Scroll for more": a link in the Label style (uppercase) with a small down arrow, 40px under the subhead (the
      column's 24px gap + 16px). It glides down to About */
-  #hero .hero-more { margin: 1rem 0 0; display: inline-flex; align-items: center; gap: 0.5em; color: #3d424b; }
-  #hero .hero-more svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
-  #hero .hero-more:hover svg, #hero .hero-more:focus-visible svg { transform: translateY(3px); } /* stays gray; the arrow nudges down on hover */
+  /* Scroll for more: a down arrowhead inside a 48px white circle (1px line, like the bio's boxed arrows); light blue on hover, and the arrow nudges down */
+  #hero .hero-more { margin: 1rem 0 0; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 50%; color: #3d424b; background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color 0.25s ease; } /* white at 12% inside, blurring the video behind */
+  #hero .hero-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.25s ease; }
+  #hero .hero-more:hover svg, #hero .hero-more:focus-visible svg { transform: translateY(3px); }
+  #hero .hero-more:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.24); } /* hover: the fill doubles to 24%; the arrow stays white */
   @keyframes hl-in { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
   @keyframes hl-up { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: no-preference) {
@@ -134,23 +136,23 @@
     .pinbar { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease; }
   }
   .pinbar.on-light:not(.scrolled) { background: transparent; } /* clear before you scroll */
-  .pinbar.on-light.scrolled { background: rgb(236 242 245 / 0.75); } /* light bar is the page's #ecf2f5 at 75% once you scroll, so the 24px blur shows through (dark mode keeps its own tint) */
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pinbar.on-light.scrolled { background: color-mix(in srgb, var(--bg) 72%, transparent); } }
-  :root[data-theme="dark"] .pinbar.on-light.scrolled { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  .pinbar.on-light.scrolled { background: #ecf2f5; -webkit-backdrop-filter: none; backdrop-filter: none; } /* light bar: the page's #ecf2f5, solid, no blur, once you scroll */
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pinbar.on-light.scrolled { background: var(--bg); } }
+  :root[data-theme="dark"] .pinbar.on-light.scrolled { background: var(--bg); }
   #about > * { padding-inline: var(--inset-x); }
   .about-cols { display: grid; grid-template-columns: calc(30% - 2 * var(--gutter)) minmax(0, 1fr); /* 30/70: the paragraph column starts 30% in and fills the other 70% */ gap: 1.5rem calc(2 * var(--gutter)); align-items: start; }
   .about-cols .section-head { margin: 0; padding-top: 0.6em; } /* the label sits level with the top of the paragraph's first line */
   .about-main { display: grid; gap: 3rem; }
   .about-main > .h2 { margin: 0; max-width: none; text-wrap: pretty; }
-  /* Body copy under the headline: the same body style as Focus (18px, the text at 80%), 24px below the headline */
+  /* Body copy under the headline: the same body style as Focus (19px, full strength), 24px below the headline */
   .about-main > .accordion { margin-top: calc(30px - 3rem); } /* 30px between the body copy and More, as in Focus */
-  .about-main > .about-body { margin: calc(24px - 3rem) 0 0; max-width: none; font-size: 1.125rem; line-height: 1.4; color: color-mix(in srgb, currentColor 80%, transparent); }
+  .about-main > .about-body { margin: calc(24px - 3rem) 0 0; max-width: none; font-size: 1.1875rem; line-height: 1.4; }
   /* Accordions (About and Science): the More / Less label sits at the bottom, under a rule, and the text opens
      above it at the full width of the column, like the paragraphs around it */
   .accordion .acc-toggle {
     width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     padding: 0.9rem 0; background: none; border: 0; border-radius: 0; color: var(--ink); cursor: pointer; text-align: left;
-    font: 400 1rem/normal var(--font); letter-spacing: 0.01em; /* the nav link style (400, 16px, +1%) */
+    font: 400 1.125rem/normal var(--font); letter-spacing: 0.01em; /* the nav link style (400, 18px, +1%) */
   }
   .accordion:has(> .acc-toggle) { border-top: 0; }
   .accordion .acc-toggle { border-top: 1px solid var(--rule); } /* the rule rides on the label, so it slides down with it */
@@ -158,6 +160,12 @@
   .accordion .acc-toggle { transition: color 0.2s ease; }
   .accordion .acc-toggle:hover, .accordion .acc-toggle:focus-visible { color: var(--link); } /* More / Less and the plus turn the palette blue (the plus draws in the text color) */
   .accordion.is-open:not(.closing) .acc-icon .v { transform: scaleY(0); } /* plus becomes minus */
+  /* Every plus / minus (the More toggles and the Pipeline program) sits in a 26px circle of the dark ink at 8% */
+  /* (the 10px icon's own fill plus an 8px spread shadow make the 26px circle, so the plus sits exactly in its middle; the
+     line is drawn in the icon's own units, 2px thick, instead of the fixed-width stroke that rendered off center here) */
+  :is(.acc-toggle, .pl-program) .acc-icon { box-sizing: content-box; width: 10px; height: 10px; padding: 0; margin: 8px; border-radius: 50%; background: rgb(41 46 55 / 0.08); box-shadow: 0 0 0 8px rgb(41 46 55 / 0.08); overflow: visible; stroke-width: 3.2; vector-effect: none; }
+  :is(.acc-toggle, .pl-program) .acc-icon path { vector-effect: none; }
+  .pl-program .acc-icon { vertical-align: middle; margin: 8px calc(0.5em + 8px) 8px 8px; } /* before the name now: the circle starts flush with the column, with the gap after it */
   .accordion .detail-body { display: block; padding: 0 0 2.5rem; } /* no space above the text; 40px between its end and the label */
   .accordion .detail-body p { margin: 0; max-width: none; }
   @media (max-width: 760px) {
@@ -207,7 +215,7 @@
   .sci-copy > * { margin: 0; }
   .sci-copy > .section-label { margin-bottom: -0.75rem; } /* 12px over its headline, like every section */
   .sci-copy > .h2 { max-width: none; text-wrap: pretty; }
-  .sci-copy > p:not(.h2) { max-width: none; color: color-mix(in srgb, currentColor 80%, transparent); } /* body runs the full width of the headline */
+  .sci-copy > p:not(.h2) { max-width: none; } /* body runs the full width of the headline */
   .sci-copy .accordion { justify-self: stretch; margin-top: 6px; } /* 30px under the last paragraph (the 24px column gap + 6px) */
   /* Right column: no image, just a soft light blue glow, the same 1200px as the News one, centered in the column. The
      column keeps a 600px box; the glow is drawn from its center so it spreads past it without making the section
@@ -451,7 +459,7 @@
   /* Program name and its plus in the dark ink, turning light blue when the row is hovered or focused */
   #pipeline .pl-program { color: var(--ink); transition: color 0.2s ease; }
   #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: #73b7e0; }
-  #pipeline .pl-target, #pipeline .pl-milestone { font-size: 1.125rem; line-height: 1.4; } /* like Indication */
+  #pipeline .pl-target, #pipeline .pl-milestone { font-size: 1.1875rem; line-height: 1.4; } /* like Indication */
   #pipeline .pl-date { display: block; } /* the date always takes the second line */
   @media (max-width: 760px) {
     #pipeline .pl-row { grid-template-columns: minmax(0, 1fr); }
@@ -508,13 +516,17 @@
     color: var(--ink);
   }
   /* Bio overlay close: a thinner 1px box and X in white, turning the light blue on hover */
-  #bio .bio-close { border-width: 1px; color: #fff; transition: color 0.2s ease; }
-  #bio .bio-close .acc-icon { stroke-width: 1; }
+  /* Close, Previous and Next take the plus / minus buttons' look at their own size: a circle (no outline) filled with
+     their color at 8%, and 2px lines. (The 1px border stays, transparent, so the size doesn't change.) */
+  #bio :is(.bio-close, .bio-nav button) { border: 1px solid transparent; border-radius: 50%; background: color-mix(in srgb, currentColor 8%, transparent); }
+  #bio :is(.bio-close .acc-icon, .bio-nav .ar), #bio :is(.bio-close .acc-icon, .bio-nav .ar) path { vector-effect: none; }
+  #bio .bio-close { color: #fff; transition: color 0.2s ease; }
+  #bio .bio-close .acc-icon { stroke-width: 1.27; } /* 2px at the icon's 1.4em size */
   #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #73b7e0; }
   /* Previous / Next: arrowheads only, each in a box like Close (1px white square, 10px around the icon), light blue on hover */
-  #bio .bio-nav button { display: grid; place-items: center; padding: 10px; border: 1px solid currentColor; color: #fff; transition: color 0.2s ease; }
+  #bio .bio-nav button { display: grid; place-items: center; padding: 10px; color: #fff; transition: color 0.2s ease; }
   #bio .bio-nav button:is(:hover, :focus-visible) { color: #73b7e0; }
-  #bio .bio-nav .ar { width: 1.4em; height: 1.4em; margin: 0; stroke-width: 1; stroke-linecap: butt; }
+  #bio .bio-nav .ar { width: 1.4em; height: 1.4em; margin: 0; stroke-width: 1.27; stroke-linecap: butt; }
   #bio .bio-nav button:is(:hover, :focus-visible) .ar { transform: none; }
   /* Team bio, flipped: the name, title and bio fill the wide left column. The narrow right column holds
      Previous / Next in the top row, level with the bottom of the title, and the photo under the rule, a square as
@@ -552,9 +564,9 @@
   .site-foot .footer-main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
   .site-foot .footer-logo { display: block; line-height: 0; }
   .site-foot .footer-logo svg { display: block; height: 58px; width: auto; } /* the full logo, the nav's size: the mark in light blue, the name in white */
-  .site-foot .footer-logo { transform: translateY(-5px); } /* lifts the logo's bottom edge onto the text's baseline (14px type at 1.4 sits ~5px above its box's bottom) */
   .site-foot .footer-logo .logo-mark { fill: #73b7e0; }
   .site-foot .footer-logo .logo-word { fill: #fff; }
+  .site-foot .footer-logo { transform: translateY(-5px); } /* lifts the logo's bottom edge onto the text's baseline (14px type at 1.4 sits ~5px above its box's bottom) */
   .site-foot .footer-legal, .site-foot .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
   .site-foot .footer-sep { opacity: 0.4; }
   .site-foot :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.4; } /* all the footer text in white at 40% */
@@ -617,7 +629,7 @@
       <h1><span class="hl-in">A</span> <span class="hl-in">breath</span> <span class="hl-in">of</span> <span class="hl-in">fresh</span> <span class="hl-up"><strong>ingenuity</strong></span></h1>
       <div class="hero-side">
         <p class="h4">We are advancing novel biologics to transform the treatment of inflammatory diseases.</p>
-        <a class="label hero-more" href="#about">Scroll for more<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v8.5M2.5 6.5 6 10l3.5-3.5"/></svg></a>
+        <a class="hero-more" href="#about" aria-label="Scroll for more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5L8 11L14 5"/></svg></a>
       </div>
     </div>
   </header>
@@ -845,7 +857,7 @@
   // Pinned bar: frosted once the page scrolls, dark text once it's past the hero
   const pinbar = document.getElementById('pinbar');
   const hero = document.getElementById('hero');
-  const darkBands = ['contact'].map(id => document.getElementById(id)); // the hero is handled separately below: white logo and links over it too
+  const darkBands = [].map(id => document.getElementById(id)); // none now: over Contact and its footer row the bar keeps the light, full-color version. The hero is handled separately below
   const navLinks = [...pinbar.querySelectorAll('nav a[href^="#"]')].map(a => ({ a, section: document.querySelector(a.getAttribute('href')) })).filter(l => l.section);
   function updatePinbar() {
     const h = pinbar.offsetHeight;
@@ -912,7 +924,7 @@
   table.innerHTML =
     `<div class="pl-row pl-head" aria-hidden="true"><span>Program</span><span>Target</span><span>Indication</span>` +
     `<div class="pl-stages">${stageCells(stages.map(s => s[0]))}</div><span>Next Milestone</span></div>` +
-    programs.map(g => `<details class="pl-item"><summary class="pl-group"><span class="pl-program">${g.name}${plus}</span>` +
+    programs.map(g => `<details class="pl-item"><summary class="pl-group"><span class="pl-program">${plus}${g.name}</span>` +
       `<span class="pl-target" data-label="Target">${g.target}</span><div class="pl-group-rows">` +
       g.rows.map(p => {
       const r = rowCount++;
