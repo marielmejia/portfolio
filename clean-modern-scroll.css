@@ -30,7 +30,7 @@
      --bg      #ecf2f5 / #131715   page background (light blue-gray)
      --ink     #292e37 / #e6ebe7   text ("black")
      --muted   #7a7976 / #9aa59f   gray text
-     --link    #73b7e0             blue links
+     --link    var(--tar-heel)     tar heel (#73b7e0) links
      --line    #e7e7e7 / #333b37   loading placeholder gray
      --rule    black 12% / white 12% lines and rules (borders, dividers, dotted pipeline lines)
      --row-bg  #ffffff / #1a1f1c   white panels (cards, rows)
@@ -84,7 +84,8 @@
   --line: #e7e7e7; /* placeholder fills */
   --rule: rgb(0 0 0 / 0.12); /* lines and rules: a step darker than --line */
   --accent: var(--muted);
-  --link: #73b7e0;
+  --tar-heel: #73b7e0; /* tar heel, the light blue */
+  --link: var(--tar-heel);
   --acc-bg: rgb(231 231 231 / 0.5);
   --row-bg: #ffffff;
   --font: "dm-sans", "Helvetica Neue", Arial, sans-serif;

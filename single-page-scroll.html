@@ -150,8 +150,8 @@
   /* Accordions (About and Science): the More / Less label sits at the bottom, under a rule, and the text opens
      above it at the full width of the column, like the paragraphs around it */
   .accordion .acc-toggle {
-    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 0.9rem 0; background: none; border: 0; border-radius: 0; color: var(--ink); cursor: pointer; text-align: left;
+    width: 100%; display: flex; justify-content: flex-start; align-items: center; gap: 7px; /* the plus circle sits 7px after the label (its 8px ring fills the icon's margin, so the gap is the visible space) */
+    padding: calc(0.9rem + 10px) 0 0.9rem; background: none; border: 0; border-radius: 0; color: var(--ink); cursor: pointer; text-align: left; /* 10px more under the rule */
     font: 400 1.125rem/normal var(--font); letter-spacing: 0.01em; /* the nav link style (400, 18px, +1%) */
   }
   .accordion:has(> .acc-toggle) { border-top: 0; }
@@ -163,9 +163,10 @@
   /* Every plus / minus (the More toggles and the Pipeline program) sits in a 26px circle of the dark ink at 8% */
   /* (the 10px icon's own fill plus an 8px spread shadow make the 26px circle, so the plus sits exactly in its middle; the
      line is drawn in the icon's own units, 2px thick, instead of the fixed-width stroke that rendered off center here) */
-  :is(.acc-toggle, .pl-program) .acc-icon { box-sizing: content-box; width: 10px; height: 10px; padding: 0; margin: 8px; border-radius: 50%; background: rgb(41 46 55 / 0.08); box-shadow: 0 0 0 8px rgb(41 46 55 / 0.08); overflow: visible; stroke-width: 3.2; vector-effect: none; }
-  :is(.acc-toggle, .pl-program) .acc-icon path { vector-effect: none; }
-  .pl-program .acc-icon { vertical-align: middle; margin: 8px calc(0.5em + 8px) 8px 8px; } /* before the name now: the circle starts flush with the column, with the gap after it */
+  :is(.acc-toggle, .pl-program) .acc-icon { box-sizing: content-box; width: 10px; height: 10px; padding: 0; margin: 8px; border-radius: 50%; background: var(--tar-heel); box-shadow: 0 0 0 8px var(--tar-heel); overflow: visible; stroke-width: 3.2; vector-effect: none; transition: stroke 0.2s ease; }
+  :is(.accordion .acc-toggle:hover, .accordion .acc-toggle:focus-visible, #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program) .acc-icon { stroke: #fff; } /* on rollover the plus/minus turns white inside the tar heel circle */
+  :is(.acc-toggle, .pl-program) .acc-icon path { vector-effect: none; shape-rendering: crispEdges; } /* the circles sit on fractional pixels; without this the horizontal bar's soft edges read darker where the vertical crosses, so the line looks broken up */
+  .pl-program .acc-icon { vertical-align: middle; margin: 8px 15px 8px 8px; } /* before the name now: the circle starts flush with the column, 7px from the name (8px ring + 7px) */
   .accordion .detail-body { display: block; padding: 0 0 2.5rem; } /* no space above the text; 40px between its end and the label */
   .accordion .detail-body p { margin: 0; max-width: none; }
   @media (max-width: 760px) {
@@ -270,7 +271,7 @@
   @media (min-width: 761px) { .pinbar-logo { left: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)); } }
   .pinbar-logo svg { display: block; height: 58px; width: auto; }
   /* Light nav: the full-color logo (blue mark, slate wordmark), as in Airfield_Bio_Logo.svg. Over dark bands, and in dark mode, it stays one color with the text. */
-  .pinbar.on-light .logo-mark { fill: #73b7e0; }
+  .pinbar.on-light .logo-mark { fill: var(--tar-heel); }
   .pinbar.on-light .logo-word { fill: #474c55; }
   .pinbar.over-hero { color: #fff; --nav-line: rgb(255 255 255 / 0.2); } /* very top of the hero: logo and links all in white, like the hero type */
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pinbar.on-light :is(.logo-mark, .logo-word) { fill: currentColor; } }
@@ -287,7 +288,7 @@
   /* The open menu: the full-color logo in its top left, opposite Close */
   #menu .menu-logo { display: block; line-height: 0; }
   #menu .menu-logo svg { display: block; height: 58px; width: auto; }
-  #menu .menu-logo .logo-mark { fill: #73b7e0; }
+  #menu .menu-logo .logo-mark { fill: var(--tar-heel); }
   #menu .menu-logo .logo-word { fill: #474c55; }
   /* The open menu lines up with the bar under it: the logo in the same spot as the bar's logo (30px down, the same
      distance in from the left), Close where the Menu button sits, and the links between those two edges */
@@ -380,7 +381,7 @@
   #contact .field select:has(option[value=""]:checked) { color: rgb(255 255 255 / 0.4); }
   /* Submit: a white button with the dark ink text, 2px corners; light blue on hover */
   #contact .contact-form .button { background: #fff; color: #292e37; border-radius: 2px; }
-  #contact .contact-form .button:is(:hover, :focus-visible) { background: #73b7e0; color: #292e37; }
+  #contact .contact-form .button:is(:hover, :focus-visible) { background: var(--tar-heel); color: #292e37; }
   /* Frosted panel so the image shows through behind the text and form; fields stay solid */
   /* Inset like the News cards (the side inset), so the panel lines up with them and the image shows there.
      On phones the cards run gutter to gutter (their buttons move below), so the panel does too. */
@@ -420,9 +421,9 @@
      screens), the same blue and strength as the Focus and News glows. Drawn as a gradient with a long, eased falloff
      rather than a blurred shape, so the band's own edges contain it. */
   #team { position: relative; } /* Team gets the same glow */
-  /* Team on a solid #73b7e0 band that runs the full screen width (painted out past the section's sides with a clipped
+  /* Team on a solid tar heel band that runs the full screen width (painted out past the section's sides with a clipped
      shadow, so the layout stays put), with 200px of the band above and below the content */
-  #team { background: #73b7e0; box-shadow: 0 0 0 100vmax #73b7e0; clip-path: inset(0 -100vmax); padding-block: 200px; }
+  #team { background: var(--tar-heel); box-shadow: 0 0 0 100vmax var(--tar-heel); clip-path: inset(0 -100vmax); padding-block: 200px; }
   #pipeline-section::after, #team::after {
     content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none;
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
@@ -458,7 +459,7 @@
   #pipeline .pl-group-rows > .pl-row:nth-child(2) .pl-slot::after { background: #b5179e; } /* the second bar (Asthma) in magenta */
   /* Program name and its plus in the dark ink, turning light blue when the row is hovered or focused */
   #pipeline .pl-program { color: var(--ink); transition: color 0.2s ease; }
-  #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: #73b7e0; }
+  #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: var(--tar-heel); }
   #pipeline .pl-target, #pipeline .pl-milestone { font-size: 1.1875rem; line-height: 1.4; } /* like Indication */
   #pipeline .pl-date { display: block; } /* the date always takes the second line */
   @media (max-width: 760px) {
@@ -522,10 +523,10 @@
   #bio :is(.bio-close .acc-icon, .bio-nav .ar), #bio :is(.bio-close .acc-icon, .bio-nav .ar) path { vector-effect: none; }
   #bio .bio-close { color: #fff; transition: color 0.2s ease; }
   #bio .bio-close .acc-icon { stroke-width: 1.27; } /* 2px at the icon's 1.4em size */
-  #bio .bio-close:hover, #bio .bio-close:focus-visible { color: #73b7e0; }
+  #bio .bio-close:hover, #bio .bio-close:focus-visible { color: var(--tar-heel); }
   /* Previous / Next: arrowheads only, each in a box like Close (1px white square, 10px around the icon), light blue on hover */
   #bio .bio-nav button { display: grid; place-items: center; padding: 10px; color: #fff; transition: color 0.2s ease; }
-  #bio .bio-nav button:is(:hover, :focus-visible) { color: #73b7e0; }
+  #bio .bio-nav button:is(:hover, :focus-visible) { color: var(--tar-heel); }
   #bio .bio-nav .ar { width: 1.4em; height: 1.4em; margin: 0; stroke-width: 1.27; stroke-linecap: butt; }
   #bio .bio-nav button:is(:hover, :focus-visible) .ar { transform: none; }
   /* Team bio, flipped: the name, title and bio fill the wide left column. The narrow right column holds
@@ -548,7 +549,7 @@
     #bio .bio-photo { grid-column: 2; grid-row: 3; align-self: start; justify-self: stretch; width: 100%; height: auto; aspect-ratio: 1 / 1; } /* a square the full width of the column, whatever the screen height */
     #bio .bio-close { position: absolute; top: 25px; right: var(--bio-x); } /* on the right edge of the content, over Next */
     /* The content sits in a centered container 80% of the window wide; the overlay's color still fills the screen */
-    #bio .bio-inner { --bio-x: 64px; width: 80%; margin-inline: auto; background: #73b7e0; } /* light blue, with 64px inside its sides */
+    #bio .bio-inner { --bio-x: 64px; width: 80%; margin-inline: auto; background: var(--tar-heel); } /* light blue, with 64px inside its sides */
     /* All its text in the dark ink (the title too), with a dark rule and a dark Close; Previous / Next, out on the black, stay white */
     #bio .bio-inner { --ink: #292e37; --muted: #292e37; --rule: rgb(41 46 55 / 0.2); --line: rgb(41 46 55 / 0.1); color: var(--ink); }
     #bio .bio-close { color: #292e37; }
@@ -564,14 +565,14 @@
   .site-foot .footer-main { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2rem; }
   .site-foot .footer-logo { display: block; line-height: 0; }
   .site-foot .footer-logo svg { display: block; height: 58px; width: auto; } /* the full logo, the nav's size: the mark in light blue, the name in white */
-  .site-foot .footer-logo .logo-mark { fill: #73b7e0; }
+  .site-foot .footer-logo .logo-mark { fill: var(--tar-heel); }
   .site-foot .footer-logo .logo-word { fill: #fff; }
   .site-foot .footer-logo { transform: translateY(-5px); } /* lifts the logo's bottom edge onto the text's baseline (14px type at 1.4 sits ~5px above its box's bottom) */
   .site-foot .footer-legal, .site-foot .footer-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem; font: 400 0.875rem/1.4 var(--font); letter-spacing: 0.01em; text-transform: none; }
   .site-foot .footer-sep { opacity: 0.4; }
   .site-foot :is(.footer-legal, .footer-credit) { color: #fff; opacity: 0.4; } /* all the footer text in white at 40% */
   .site-foot :is(.footer-legal, .footer-credit) a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
-  .site-foot :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: #73b7e0; } /* the links turn light blue on hover */
+  .site-foot :is(.footer-legal, .footer-credit) a:is(:hover, :focus-visible) { color: var(--tar-heel); } /* the links turn tar heel on hover */
   /* Team cards: the panel that slides in on hover (or keyboard focus) is the link blue instead of the dark ink */
   /* The rule under the tabs carries on to the right edge of the photo grid (above phone width, where the tabs sit in a row) */
   @media (min-width: 761px) {
@@ -1629,7 +1630,7 @@
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     Object.assign(layer.style, {
-      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0,
+      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0, mixBlendMode: 'multiply', // the strip multiplies onto the page behind it
       display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`
     });
     pipeline.append(layer);
@@ -1649,8 +1650,9 @@
     span();
     addEventListener('resize', span);
     const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-    // About a third of the pixels, picked at random on each page load, are a pale blue (#CFE5F2, at the same 70%); the rest stay white
-    const accents = ['rgb(207 229 242 / 0.7)']; // #CFE5F2
+    // About a third of the pixels take an accent color (at the same 70%), picked at random on each page load, tar heel most
+    // often (3 in 5 of them); the rest stay white
+    const accents = ['rgb(181 23 158 / 0.7)', 'rgb(115 59 161 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)']; // #B5179E, #733BA1, tar heel #73B7E0 ×3
     const cells = Array.from({ length: rows * columns }, () => {
       const cell = document.createElement('span');
       cell.style.background = Math.random() < 0.35 ? accents[Math.floor(Math.random() * accents.length)] : color;
