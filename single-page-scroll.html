@@ -15,10 +15,10 @@
   .wrap > section + section { margin-top: calc(180px - 4.5rem); }
   #pipeline-section { margin-top: calc(180px + 80px - 4.5rem); } /* 80px more above Pipeline, between the pixel transition above it and its label */
   /* About sits right under the hero, and Science right under About, with no gap (cancels .wrap's 4.5rem) */
-  #about, #factoids { margin-top: -4.5rem; }
+  #about { margin-top: -4.5rem; }
   /* About and Science run edge to edge: the section's band reaches the screen edges while the gutter padding keeps
      the content where it was */
-  #about, #factoids {
+  #about {
     background: var(--row-bg);
     margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px))) calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
     padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
@@ -32,82 +32,49 @@
      100px at the top (to clear the bar) and one gutter at the bottom; the negative top margin evens that out so
      the copy sits on the true middle of the screen, not the middle of the padded area */
   .hero-body { align-self: center; padding-bottom: 0; margin-top: calc(var(--gutter) - 100px); }
-  /* One column filling the hero top to bottom, in three rows: the headline in the middle row stays centered on the
-     screen, and the subhead sits at the bottom of the last row, 60px up from the bottom of the hero (the hero
-     already pads one gutter at the bottom, so the subhead adds the rest) */
-  .hero-body { align-self: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto 1fr; row-gap: 0; align-items: start; }
+  /* One column filling the hero top to bottom: the first row is the top two thirds, so the headline starts two thirds of
+     the way down the screen, with the subhead (and Scroll for more) 40px under it; the last row takes up the rest */
+  .hero-body { align-self: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: 66.667% auto auto 1fr; row-gap: 0; align-items: start; }
   .hero-body > h1 { grid-row: 2; }
-  .hero-side { grid-row: 3; align-self: end; margin-bottom: calc(60px - var(--gutter)); }
+  /* Headline and subhead aligned right */
+  #hero .hero-body > h1 { text-align: right; } /* its box keeps the full width, so the fit script below can size it edge to edge */
+  #hero .hero-side { justify-self: stretch; }
+  #hero .hero-side > p { justify-self: end; text-align: right; }
+  #hero .hero-side > .hero-more { justify-self: center; } /* the Scroll for more circle, centered across the screen */
+  .hero-side { grid-row: 3; align-self: start; margin-top: 40px; }
   /* Hero → About parallax: the hero drifts down and dims as About scrolls up over it, so About sits on top */
   #about { position: relative; z-index: 1; }
   /* About background: the antibody outlines in tar heel (a copy of antibodies_outlines_3.svg filled #73b7e0; a plain background
-     image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 30% (Overlay barely
+     image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 20% (Overlay barely
      showed on the near-white band), filling the section edge to edge behind the copy */
   #about::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: url("work/antibodies_outlines_3_tarheel.svg") 50% 50% / cover no-repeat;
-    mix-blend-mode: multiply; opacity: 0.3;
+    background: url("work/antibodies_outlines_3_tarheel.svg") 50% 0 / 100% auto no-repeat; /* fit to the width (its height follows), at the top */
+    mix-blend-mode: multiply; opacity: 0.2;
+    transform: scaleX(-1); /* flipped horizontally */
   }
   #hero[data-st-01] { will-change: transform; }
-  /* No video now: a flat mid-gray behind the white hero type */
-  #hero { background: #4a4f4c; } /* shows until the video loads */
-  /* The background video (Sequence 01), in black and white, under a color tint at 100% in screen mode,
-     which lifts the darks toward the color. Both stay inside the hero. */
-  #hero .hero-video { filter: grayscale(1); }
-  /* The antibody line drawing on top of the video and its tint (under the copy), the whole drawing centered in the hero */
-  #hero .hero-antibody { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; } /* fills the hero edge to edge (cropped to fit, like the video) */
-  #hero .hero-antibody { mix-blend-mode: overlay; opacity: 0.35; } /* blended in overlay mode at 35% */
-  /* A soft radial light circling the drawing: the lines show fully inside a large round glow that travels around
-     the sketch on a 14-second loop, and fade to 30% outside it. Reduced motion keeps the glow still in the middle */
-  @property --ab-x { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
-  @property --ab-y { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
-  #hero .hero-antibody {
-    --ab-mask: radial-gradient(circle 45vmax at var(--ab-x) var(--ab-y), #000 0%, rgb(0 0 0 / 0.65) 35%, rgb(0 0 0 / 0.3) 100%);
-    -webkit-mask-image: var(--ab-mask); mask-image: var(--ab-mask);
-  }
-  @keyframes ab-orbit {
-    0% { --ab-x: 50.0%; --ab-y: 22.0%; }
-    12.5% { --ab-x: 69.8%; --ab-y: 30.2%; }
-    25% { --ab-x: 78.0%; --ab-y: 50.0%; }
-    37.5% { --ab-x: 69.8%; --ab-y: 69.8%; }
-    50% { --ab-x: 50.0%; --ab-y: 78.0%; }
-    62.5% { --ab-x: 30.2%; --ab-y: 69.8%; }
-    75% { --ab-x: 22.0%; --ab-y: 50.0%; }
-    87.5% { --ab-x: 30.2%; --ab-y: 30.2%; }
-    100% { --ab-x: 50.0%; --ab-y: 22.0%; }
-  }
-  @media (prefers-reduced-motion: no-preference) { #hero .hero-antibody { animation: ab-orbit 14s linear infinite; } }
+  /* A flat mid-gray behind the white hero type, until the photo loads */
+  #hero { background: #4a4f4c; }
+  /* The background photo (GettyImages-1316453720-flipped 1, in the .hero-video slot: cover, edge to edge), in full color */
+  /* The video (Sequence 01), in black and white, over the photo in Screen, so its light movement brightens the photo */
+  #hero .hero-anim { filter: grayscale(1); mix-blend-mode: screen; opacity: 0.5; } /* at 50% */
   @media (max-width: 760px) { .hero-side > .h4 { display: none; } }
   /* Phones: the headline and Scroll for more start on the logo's left edge (the logo sits 5% + 0.9 gutter in from the
      screen; the hero already pads one gutter, so the copy adds the rest) */
   @media (max-width: 760px) { .hero-body { padding-inline: calc(5vw - 0.1 * var(--gutter)); } } /* phones: no subhead, just Scroll for more under the headline area */
-  #hero::before { background: #4496ce; mix-blend-mode: screen; } /* the tints are each 12 points darker (same hue and saturation) so the white type reads better */
-  /* a solid black wash at 8% over the whole video and tint (under the text) */
-  #hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(0 0 0 / 0.08); }
+  #hero::before { content: none; } /* no color layer over the photo (and not the framework's dark gradient either) */
+  /* a solid black wash at 8% over the whole photo (under the text) */
+  #hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0) 50%), rgb(0 0 0 / 0.08); } /* plus a black gradient rising from the bottom at 60%, clear by halfway up */
   /* Phones and small tablets pin the hero while About slides over it. The pin measures the hero without its edge-to-edge
      margins and fixes it 40px too narrow, leaving a white strip down the right; keep it the full screen width */
   @media (max-width: 768px) { #hero { width: 100vw !important; max-width: 100vw !important; } }
-  /* The tint loops through light blue, yellow and light purple: each holds for 3 seconds, then fades softly into
-     the next over 3 (18 seconds round). Visitors who prefer reduced motion keep the light blue. */
-  @keyframes hero-tint {
-    0%, 16.667%      { background-color: #4496ce; } /* blue (was #75b1db) */
-    33.333%, 50%     { background-color: var(--lilac); } /* lilac (was yellow #fcbd1e) */
-    66.667%, 83.333% { background-color: #733ba1; } /* purple (was #8f6bef) */
-    100%      { background-color: #4496ce; }
-  }
-  /* "ingenuity" in the headline runs the same loop in step with the tint, in deeper shades of the three colors so
-     it stands out from the tinted background */
-  @keyframes hero-word {
-    0%, 16.667%      { color: #1e60a9; } /* blue (was deep blue #004c95) */
-    33.333%, 50%     { color: #b07a00; } /* amber */
-    66.667%, 83.333% { color: #733ba1; } /* purple (was deep purple #6449cc) */
-    100%      { color: #1e60a9; }
-  }
-  #hero h1 strong { color: #1e60a9; }
+  #hero h1 strong { color: #fff; } /* "ingenuity" in white, like the rest of the headline (still bold) */
   /* Headline on load: "A breath of fresh" slides in from the left all together, then "ingenuity" slides up */
   #hero h1 .hl-in, #hero h1 .hl-up { display: inline-block; }
   #hero h1 .hl-in { color: #3d424b; } /* "A breath of fresh" */
   #hero .hero-side p { color: #3d424b; } /* the subhead, solid in the same gray */
+  #hero .hero-side p { max-width: none; white-space: nowrap; font-size: min(1.75rem, 2.4vw); text-wrap: nowrap; } /* the subhead on one line under the headline: H4 size, scaled down on narrower screens so the line (about 36em long) always fits */
   /* "Scroll for more": a link in the Label style (uppercase) with a small down arrow, 40px under the subhead (the
      column's 24px gap + 16px). It glides down to About */
   /* Scroll for more: a down arrowhead inside a 48px white circle (1px line, like the bio's boxed arrows); light blue on hover, and the arrow nudges down */
@@ -120,16 +87,10 @@
   @media (prefers-reduced-motion: no-preference) {
     #hero h1 .hl-in { animation: hl-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
     #hero h1 .hl-up { animation: hl-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both; }
-    #hero::before { animation: hero-tint 18s ease-in-out infinite; }
-    #hero h1 strong { animation: hero-word 18s ease-in-out infinite; }
   }
-  #hero { color: var(--ink); } /* dark type on the light tint */
-  /* Light version: the hero type in white (headline, subhead and Scroll for more); "ingenuity" keeps its color cycle */
+  /* Light version: the hero type in white (headline, subhead and Scroll for more); "ingenuity" too */
   #hero, #hero h1 .hl-in, #hero .hero-side p, #hero .hero-more { color: #fff; }
   #hero h1 strong { font-weight: 700; } /* the bold word, in bold (700) */
-  /* "ingenuity" in color dodge, so its color brightens the video behind it. Set on its wrapper, the span that slides
-     up on load, since that span is its own layer and would otherwise keep the blend from reaching the video */
-  #hero h1 .hl-up { mix-blend-mode: color-dodge; }
   /* 1024px and up the whole headline sits on one line (the script below sizes it to fill the content area). Below
      that it keeps the full H1 size and wraps */
   @media (min-width: 1024px) { #hero h1 { max-width: none; white-space: nowrap; font-size: min(clamp(3.3125rem, calc(11vw + 0.3125rem), 6.5625rem), 5.8vw); } }
@@ -187,11 +148,11 @@
      (sticky) while the three factoids stack down the right column. As you scroll, each card slides in from the right
      and fades up (like the Values cards on Careers), and the card crossing a line 45% down the screen fills with the
      palette blue. */
-  #factoids { background: transparent; color: var(--ink); padding-block: 0 180px; } /* light: no band, dark text on the page */
-  /* Background: the photo (GettyImages-1316453720, flipped) filling the section edge to edge, under a black overlay at 10% */
-  #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
+  /* Factoids now sit inside About, under its copy, sharing its background (the antibody drawing); 180px under the About copy,
+     and About's own 180px bottom padding below them */
+  #factoids { margin-top: 180px; }
+  #factoids { overflow-x: clip; } /* the cards sliding in from the side don't widen the page */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
-  @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
   /* the statement stays put at the top of its column (no longer sticky as the cards scroll past) */
   .fs-statement { position: static; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 2.5rem 2rem; background: #292e37 url("work/stat_image.jpg") 50% 100% / cover no-repeat; border-radius: 8px; color: #fff; box-sizing: border-box; align-self: stretch; } /* the crowd photo (work/stat_image.jpg, kept to the bottom where the faces are; dark ink until it loads) in a container (the statement's lines stop at 530px; the source note sits at the bottom), padded and rounded like the cards, filling the whole left column and ending level with the last card */
   .fs-statement > .h3 { margin: 0; max-width: 530px; }
@@ -211,8 +172,8 @@
     .fs-card { transform: translateX(calc(var(--slide, 0) * 280px)); opacity: calc(1 - var(--slide, 0)); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
   }
   @media (max-width: 760px) {
-    #factoids { padding-block: 0 100px; }
-    .fs-cols { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-inline: 20px; }
+    #factoids { margin-top: 100px; }
+    .fs-cols { grid-template-columns: minmax(0, 1fr); gap: 48px; }
     .fs-statement { position: static; padding: 2rem 1.25rem; max-width: none; }
     .fs-statement > .h3 { max-width: none; }
     .fs-card { padding: 2rem 1.25rem; }
@@ -227,25 +188,25 @@
   .sci-copy > .section-label { margin-bottom: -0.75rem; } /* 12px over its headline, like every section */
   .sci-copy > .h2 { max-width: none; text-wrap: pretty; }
   .sci-copy > p:not(.h2) { max-width: none; } /* body runs the full width of the headline */
-  /* Science accordions: two side by side (50/50), drawn like buttons (white, 2px corners, the nav link style, a plus at the
+  /* Science accordions: two stacked, drawn like buttons (white, 2px corners, the nav link style, a plus at the
      right). Open, the label stays at the top and the whole box turns white at 80% with the text under the label */
-  .sci-copy .sci-accs { justify-self: stretch; margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .sci-copy .sci-accs { justify-self: stretch; margin-top: 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; } /* stacked, one above the other, full width */
   .sci-acc { border-radius: 2px; background: #fff; overflow: hidden; transition: background-color 0.25s ease; }
   .sci-acc[open] { background: rgb(255 255 255 / 0.8); }
   .sci-acc summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1.4rem; cursor: pointer; list-style: none;
     font: 400 1.125rem/1.3 var(--font); letter-spacing: 0.01em; color: #292e37; transition: background-color 0.25s ease, color 0.25s ease; }
   .sci-acc summary::-webkit-details-marker { display: none; }
-  /* Closed, the left one is lilac (white text) and the right one tar heel (dark ink text); on hover, a white 15% overlay */
-  .sci-acc:nth-child(1):not([open]) { background: var(--lilac); }
-  .sci-acc:nth-child(1):not([open]) summary { color: #fff; }
-  .sci-acc:nth-child(2):not([open]) { background: var(--tar-heel); }
-  .sci-acc:not([open]) summary:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.15); } /* a white 15% layer over the button's own color */
+  /* TSLP (top) is lilac with white text and IL-33 tar heel with dark ink text, open or closed; on hover, a white 15% overlay */
+  /* The colored tab is the label bar itself, so it stays on top in its color when the accordion opens; the text opens
+     below it on the white 80% */
+  .sci-acc:nth-child(1) summary { background-color: var(--lilac); color: #fff; }
+  .sci-acc:nth-child(2) summary { background-color: var(--tar-heel); }
+  .sci-acc summary:is(:hover, :focus-visible) { background-image: linear-gradient(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.15)); } /* a white 15% layer over the tab's own color */
   .sci-acc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sci-acc .acc-icon { width: 12px; height: 12px; stroke-width: 2; }
   .sci-acc[open]:not(.closing) .acc-icon .v { transform: scaleY(0); } /* plus becomes minus */
-  .sci-acc-body { padding: 0.25rem 1.4rem 1.4rem; color: #292e37; }
+  .sci-acc-body { padding: 1.2rem 1.4rem 1.4rem; color: #292e37; } /* clear of the colored tab above */
   .sci-acc-body p { margin: 0; font-size: 1.1875rem; line-height: 1.4; }
-  @media (max-width: 760px) { .sci-copy .sci-accs { grid-template-columns: minmax(0, 1fr); } }
   /* Right column: no image, just a soft light blue glow, the same 1200px as the News one, centered in the column. The
      column keeps a 600px box; the glow is drawn from its center so it spreads past it without making the section
      taller (the section clips it at the screen edges). It slides with the scroll (focusGlow() below): in from the
@@ -277,8 +238,8 @@
   /* Right column: the TSLP x IL-33 illustration, with no box, on top of the glow, which keeps sliding behind it */
   .sci-glow, .sci-figure { grid-column: 2; grid-row: 1; }
   /* the glow follows the diagram to the top: its 600px box is centered on the diagram (the diagram is min(column, 423px) wide, 535/423 as tall) */
-  .sci-glow { align-self: start; margin-top: calc(min(100%, 423px) * 535 / 423 / 2 - 300px); }
-  .sci-figure { margin: 0; align-self: start; } /* no box: the diagram sits right on the glow, held at the top of the row so it stays put when an accordion opens */
+  .sci-glow { align-self: start; margin-top: calc(min(100%, 423px) * 535 / 423 / 2 - 300px + 30px); } /* + the diagram's 30px drop */
+  .sci-figure { margin: 30px 0 0; align-self: start; } /* no box: the diagram sits right on the glow, held at the top of the row so it stays put when an accordion opens */
   .sci-figure img { display: block; width: 100%; height: auto; }
   /* The diagram tops out at its drawn size, 423 × 535px, and sits at the right of the column, on the same right edge
      as the Factoid cards */
@@ -426,6 +387,9 @@
     content: ""; position: absolute; inset: 0; z-index: -1;
     background: url("work/Astral%20-%2014%201.jpg") 50% 50% / cover no-repeat;
   }
+  /* The hero's video (in the same grayscale) over the image in Screen, so its light areas brighten the photo; it sits between
+     the image and the 35% overlay (all three at z-index -1, painted in that order) */
+  #contact .contact-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: grayscale(1); mix-blend-mode: screen; }
   /* Cards: no fill, dark text, a rule underneath; the hover fills blue with white text */
   #news .news-item { background: transparent; border-bottom: 1px solid var(--rule); } /* no fill, a faint rule under each card */
   #news .news-item:first-child { border-top: 1px solid var(--rule); } /* and one over the first, so the list is ruled top and bottom */
@@ -452,9 +416,9 @@
      screens), the same blue and strength as the Focus and News glows. Drawn as a gradient with a long, eased falloff
      rather than a blurred shape, so the band's own edges contain it. */
   #team { position: relative; } /* Team gets the same glow */
-  /* Team on a solid tar heel band that runs the full screen width (painted out past the section's sides with a clipped
+  /* Team on a solid white band that runs the full screen width (painted out past the section's sides with a clipped
      shadow, so the layout stays put), with 200px of the band above and below the content */
-  #team { background: var(--tar-heel); box-shadow: 0 0 0 100vmax var(--tar-heel); clip-path: inset(0 -100vmax); padding-block: 200px; }
+  #team { background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); padding-block: 200px; }
   #pipeline-section::after, #team::after {
     content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none;
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
@@ -540,7 +504,7 @@
   [data-reveal-01] .line-mask > *, [data-reveal-01] .word-mask > *, [data-reveal-01] .char-mask > * { padding-bottom: 0.18em; will-change: transform; }
   [data-reveal-01] .line-mask > * { white-space: nowrap; } /* each split line was measured as one line; keep it one line, or a near-full line wraps inside its mask */
   /* Bio overlay: translucent black over the page, which shows through blurred; white text, in light and dark mode alike */
-  /* (the tint and blur sit on the backdrop, not the panel, so the panel can hold Previous / Next fixed to the screen) */
+  /* (the dark wash and blur sit on the backdrop, not the panel, so the panel can hold Previous / Next fixed to the screen) */
   #bio::backdrop { background: rgb(0 0 0 / 0.6); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
   #bio {
     background: transparent;
@@ -620,6 +584,14 @@
   #bio .bio-connect .social-link:hover { opacity: 0.75; }
   /* 8px rounded corners on every team photo (the grid and the bio overlay) and on the factoid boxes */
   .person-photo, .bio-photo, .fs-card { border-radius: 8px; }
+  /* Investors: a subtle grid of company logos, ruled in the framework's --rule (black 12%) lines, no outer frame: each cell
+     draws its own right and bottom line, and the grid clips the last column's and last row's */
+  #team .team-grid.logo-grid { gap: 0; overflow: hidden; }
+  #team .logo-cell { display: grid; place-items: center; aspect-ratio: 3 / 2; padding: 2rem; margin: 0 -1px -1px 0; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  #team .logo-cell img { display: block; max-width: 70%; max-height: 60%; object-fit: contain; }
+  #team .logo-placeholder { font: 400 0.78125rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); } /* label style, until real logos come in */
+  #bio #bio-name { color: #fff; } /* names in white on the tar heel panel (title and bio stay dark ink) */
+  #bio .bio-photo[hidden] { display: none; } /* no headshot (Board of Directors): the bio shows name, title and text only */
   /* No card and no hover panel: the photo, name and title sit on the page, the name and title flush with the photo's
      left edge. Keyboard focus shows as a blue ring around the photo. */
   #team .person { background: transparent; padding: 0 0 1.75rem; }
@@ -631,8 +603,8 @@
   #team .team-head .tabs-bar { border-bottom: 1px solid var(--rule); }
   #team .tab + .tab { margin-left: 0; margin-top: 0; }
   #team .tab[aria-selected="true"] { color: var(--ink); }
-  #team .tab[aria-selected="true"]::after { background: #fff; }
-  #team .person-name { color: #fff; } /* names in white on the blue band (titles stay dark ink) */
+  #team .tab[aria-selected="true"]::after { background: var(--tar-heel); } /* the selected tab's bar in tar heel */
+  #team .person-name { color: var(--ink); } /* names in dark ink on the white band, like the titles */
   #team .person-role { color: var(--ink); } /* job titles in dark ink on the blue band, instead of the muted gray */
   #team .person .person-photo { margin: 0 0 1rem; }
   #team .person:focus-visible .person-photo { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -661,8 +633,8 @@
 
 <div class="wrap page-in" id="top">
   <header class="hero" id="hero" data-st-01="parallax" data-st-opacity="0.5" data-st-overlay="#fff">
-    <video class="hero-video" id="hero-video" src="work/Sequence%2001%20web.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
-    <img class="hero-antibody" src="work/antibodies_outlines_3.svg" alt="" aria-hidden="true">
+    <img class="hero-video" id="hero-photo" src="work/GettyImages-1316453720-flipped%201.jpg" alt="" aria-hidden="true">
+    <video class="hero-video hero-anim" id="hero-video" src="work/Sequence%2001%20web.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-body">
       <h1><span class="hl-in">A</span> <span class="hl-in">breath</span> <span class="hl-in">of</span> <span class="hl-in">fresh</span> <span class="hl-up"><strong>ingenuity</strong></span></h1>
       <div class="hero-side">
@@ -689,27 +661,26 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <section id="factoids" aria-label="Science highlights">
-    <!-- Factoids: the statement on the left, the three factoids stacked on the right, each sliding in as you scroll -->
-    <div class="fs-cols">
-      <div class="fs-statement">
-        <p class="h3">COPD is the highest unmet need in respiratory diseases and potentially in all of inflammatory disease.</p>
-        <p class="fs-source">Source: American Lung Association.<br>COPD: Chronic Obstructive Pulmonary Disease.</p>
-      </div>
-      <div class="fs-list">
-        <div class="fs-card">
-          <p class="h1">~40 M</p>
-          <p>COPD patients on maintenance therapy</p>
+    <div class="factoids" id="factoids" role="region" aria-label="Science highlights">
+      <!-- Factoids: the statement on the left, the three factoids stacked on the right, each sliding in as you scroll -->
+      <div class="fs-cols">
+        <div class="fs-statement">
+          <p class="h3">COPD is the highest unmet need in respiratory diseases and potentially in all of inflammatory disease.</p>
+          <p class="fs-source">Source: American Lung Association.<br>COPD: Chronic Obstructive Pulmonary Disease.</p>
         </div>
-        <div class="fs-card">
-          <p class="h1">3rd</p>
-          <p>leading cause of death worldwide</p>
-        </div>
-        <div class="fs-card">
-          <p class="h1">50%</p>
-          <p>of patients on inhaled therapies still experience exacerbations</p>
+        <div class="fs-list">
+          <div class="fs-card">
+            <p class="h1">~40 M</p>
+            <p>COPD patients on maintenance therapy</p>
+          </div>
+          <div class="fs-card">
+            <p class="h1">3rd</p>
+            <p>leading cause of death worldwide</p>
+          </div>
+          <div class="fs-card">
+            <p class="h1">50%</p>
+            <p>of patients on inhaled therapies still experience exacerbations</p>
+          </div>
         </div>
       </div>
     </div>
@@ -728,13 +699,13 @@
           <details class="sci-acc">
             <summary><span>TSLP</span><svg class="acc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="v" d="M8 1V15"/></svg></summary>
             <div class="sci-acc-body">
-              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.</p>
             </div>
           </details>
           <details class="sci-acc">
             <summary><span>IL-33</span><svg class="acc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="v" d="M8 1V15"/></svg></summary>
             <div class="sci-acc-body">
-              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.</p>
+              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur. At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga.</p>
             </div>
           </details>
         </div>
@@ -779,6 +750,7 @@
   </section>
 
   <section id="contact" aria-labelledby="contact-title">
+    <video class="contact-video" id="contact-video" src="work/Sequence%2001%20web.mp4" muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="contact">
       <div class="contact-info">
         <div class="contact-head">
@@ -880,27 +852,27 @@
     addEventListener('resize', fit);
   })();
 
-  // Hero video always plays, even for visitors who prefer reduced motion (it's slow, abstract movement; the page's other
-  // animations still stay off for them). Phones can skip autoplay (iOS Low Power Mode, data saver), so it asks again
-  // once loaded, when the tab comes back into view, and on the first tap or click, which counts as the visitor's go-ahead.
+  // Hero video: muted autoplay; phones can skip autoplay (Low Power Mode, data saver), so it asks again once loaded,
+  // when the tab comes back into view, and on the first tap, click or scroll
   {
-    const heroVideo = document.getElementById('hero-video');
-    {
-      heroVideo.muted = true; heroVideo.defaultMuted = true; // set as properties too: some phones only honor these for autoplay
-      const play = () => { if (heroVideo.paused) heroVideo.play().catch(() => {}); };
-      play();
-      heroVideo.addEventListener('loadeddata', play);
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-      // iOS only counts touchend and click as the visitor's go-ahead (not touchstart or scroll), so listen for those too
-      // and keep trying until the video is actually playing
-      const gestures = ['touchend', 'click', 'touchstart', 'pointerdown', 'scroll', 'keydown'];
-      const onGesture = () => { play(); };
-      gestures.forEach(t => addEventListener(t, onGesture, { passive: true }));
-      heroVideo.addEventListener('playing', () => gestures.forEach(t => removeEventListener(t, onGesture)), { once: true });
-      // if the phone pauses it later (the hero being moved into its scroll pin, the page restored from memory), start it again
-      heroVideo.addEventListener('pause', () => { if (!document.hidden) setTimeout(play, 100); });
-      addEventListener('pageshow', play);
-    }
+    const v = document.getElementById('hero-video');
+    v.muted = true; v.defaultMuted = true;
+    const play = () => { if (v.paused) v.play().catch(() => {}); };
+    play();
+    v.addEventListener('loadeddata', play);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
+    const gestures = ['touchend', 'click', 'pointerdown', 'scroll', 'keydown'];
+    gestures.forEach(t => addEventListener(t, play, { passive: true }));
+    v.addEventListener('playing', () => gestures.forEach(t => removeEventListener(t, play)), { once: true });
+    addEventListener('pageshow', play);
+  }
+
+  // Contact video: plays only while Contact is on screen (it loads nothing but its first frame until then)
+  {
+    const v = document.getElementById('contact-video');
+    v.muted = true; v.defaultMuted = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+    else v.play().catch(() => {});
   }
 
   // Pinned bar: frosted once the page scrolls, dark text once it's past the hero
@@ -1106,16 +1078,15 @@
       { name: 'Name Surname', role: 'Director', bio: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.' },
       { name: 'Name Surname', role: 'Founder', bio: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.' }
     ],
-    'Scientific Founders': [
-      { name: 'Name Surname', role: 'Co-Founder', bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.' },
-      { name: 'Name Surname', role: 'Co-Founder', bio: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.' },
-      { name: 'Name Surname', role: 'Co-Founder', bio: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.' },
-      { name: 'Name Surname', role: 'Co-Founder', bio: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.' }
-    ]
+    // Investors: company logos in a grid, no cards or bios; add a logo path (and the company name, for its alt text) as they come in
+    'Investors': Array.from({ length: 8 }, () => ({ name: 'Company', logo: null }))
   };
 
   // Placeholder portraits (work/portrait placeholder 1–4.jpg), repeated in turn across every group until real photos come in
-  Object.values(team).forEach(list => list.forEach((p, i) => { if (!p.photo) p.photo = `work/portrait%20placeholder%20${i % 4 + 1}.jpg`; }));
+  // The Board of Directors has no headshots: just names and titles, on the cards and in the bio
+  const noPhotos = new Set(['Board of Directors']);
+  const logoGroups = new Set(['Investors']);
+  Object.entries(team).forEach(([g, list]) => !logoGroups.has(g) && list.forEach((p, i) => { if (noPhotos.has(g)) p.photo = null; else if (!p.photo) p.photo = `work/portrait%20placeholder%20${i % 4 + 1}.jpg`; }));
 
   const groups = Object.keys(team);
   const tabs = document.getElementById('team-tabs');
@@ -1133,13 +1104,17 @@
     const i = groups.indexOf(g);
     tabs.querySelectorAll('.tab').forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
     grid.setAttribute('aria-labelledby', 'tab-' + i);
-    grid.innerHTML = team[g].map((p, j) =>
+    grid.classList.toggle('no-photos', noPhotos.has(g));
+    grid.classList.toggle('logo-grid', logoGroups.has(g));
+    grid.innerHTML = logoGroups.has(g)
+      ? team[g].map(c => `<div class="logo-cell">${c.logo ? `<img src="${c.logo}" alt="${c.name}">` : '<span class="logo-placeholder">Logo</span>'}</div>`).join('')
+      : team[g].map((p, j) =>
       `<button class="person" type="button" data-i="${j}">` +
-      `<span class="person-photo" aria-hidden="true">${photo(p)}</span>` +
+      (p.photo === null ? '' : `<span class="person-photo" aria-hidden="true">${photo(p)}</span>`) +
       `<span class="person-name h3">${p.name}</span><span class="person-role">${p.role}</span>` +
       `</button>`).join('');
     // Cards rise in one after another, like the homepage rows
-    if (motionOK()) grid.querySelectorAll('.person').forEach((card, j) =>
+    if (motionOK()) grid.querySelectorAll('.person, .logo-cell').forEach((card, j) =>
       card.animate({ opacity: [0, 1], transform: ['translateY(40px)', 'none'] },
         { duration: 700, delay: j * 60, easing: ease, fill: 'backwards' }));
   }
@@ -1200,7 +1175,9 @@
     const people = team[group];
     current = (i + people.length) % people.length;
     const p = people[current];
-    document.getElementById('bio-photo').innerHTML = photo(p);
+    const bioPhoto = document.getElementById('bio-photo');
+    bioPhoto.innerHTML = p.photo === null ? '' : photo(p);
+    bioPhoto.hidden = p.photo === null;
     document.getElementById('bio-name').textContent = p.name;
     document.getElementById('bio-role').textContent = p.role;
     document.getElementById('bio-text').textContent = p.bio + '\n\n' + bioFiller(p.bio.length * 2);
