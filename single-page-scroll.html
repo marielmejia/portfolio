@@ -40,6 +40,14 @@
   .hero-side { grid-row: 3; align-self: end; margin-bottom: calc(60px - var(--gutter)); }
   /* Hero → About parallax: the hero drifts down and dims as About scrolls up over it, so About sits on top */
   #about { position: relative; z-index: 1; }
+  /* About background: the antibody outlines in tar heel (a copy of antibodies_outlines_3.svg filled #73b7e0; a plain background
+     image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 30% (Overlay barely
+     showed on the near-white band), filling the section edge to edge behind the copy */
+  #about::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("work/antibodies_outlines_3_tarheel.svg") 50% 50% / cover no-repeat;
+    mix-blend-mode: multiply; opacity: 0.3;
+  }
   #hero[data-st-01] { will-change: transform; }
   /* No video now: a flat mid-gray behind the white hero type */
   #hero { background: #4a4f4c; } /* shows until the video loads */
@@ -83,7 +91,7 @@
      the next over 3 (18 seconds round). Visitors who prefer reduced motion keep the light blue. */
   @keyframes hero-tint {
     0%, 16.667%      { background-color: #4496ce; } /* blue (was #75b1db) */
-    33.333%, 50%     { background-color: #b5179e; } /* magenta (was yellow #fcbd1e) */
+    33.333%, 50%     { background-color: var(--lilac); } /* lilac (was yellow #fcbd1e) */
     66.667%, 83.333% { background-color: #733ba1; } /* purple (was #8f6bef) */
     100%      { background-color: #4496ce; }
   }
@@ -179,19 +187,20 @@
      (sticky) while the three factoids stack down the right column. As you scroll, each card slides in from the right
      and fades up (like the Values cards on Careers), and the card crossing a line 45% down the screen fills with the
      palette blue. */
-  #factoids { background: transparent; color: var(--ink); padding-block: 180px; } /* light: no band, dark text on the page */
+  #factoids { background: transparent; color: var(--ink); padding-block: 0 180px; } /* light: no band, dark text on the page */
   /* Background: the photo (GettyImages-1316453720, flipped) filling the section edge to edge, under a black overlay at 10% */
-  #factoids { background: linear-gradient(to top, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 50%), linear-gradient(rgb(75 143 184 / 0.15), rgb(75 143 184 / 0.15)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; } /* black 50% at the bottom fading to clear halfway up, over the 15% #4B8FB8 tint */
   #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
   @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
   /* the statement stays put at the top of its column (no longer sticky as the cards scroll past) */
-  .fs-statement { position: static; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; } /* a narrower measure: at most 416px of text */
+  .fs-statement { position: static; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 2.5rem 2rem; background: #292e37 url("work/stat_image.jpg") 50% 100% / cover no-repeat; border-radius: 8px; color: #fff; box-sizing: border-box; align-self: stretch; } /* the crowd photo (work/stat_image.jpg, kept to the bottom where the faces are; dark ink until it loads) in a container (the statement's lines stop at 530px; the source note sits at the bottom), padded and rounded like the cards, filling the whole left column and ending level with the last card */
+  .fs-statement > .h3 { margin: 0; max-width: 530px; }
+  .fs-source { margin: 0; font: 300 1rem/1.3 var(--font); letter-spacing: 0.01em; } /* Small text style (300, 16px, 1.3), at the bottom of the container */
   .fs-list { display: grid; gap: var(--gutter); overflow-x: clip; overflow-clip-margin: 0; } /* cards sliding in from the side don't widen the page */
   .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; color: #fff; } /* each card keeps its solid color the whole time, as it slides in and after; white text, no blur */
   /* Each card has its own solid fill, in order down the column */
   .fs-card:nth-child(3n + 1) { background: #733ba1; } /* purple, magenta, blue */
-  .fs-card:nth-child(3n + 2) { background: #b5179e; }
+  .fs-card:nth-child(3n + 2) { background: var(--lilac); }
   .fs-card:nth-child(3n + 3) { background: #4261ed; }
   .fs-card > p { margin: 0; max-width: none; }
   .fs-card .h1 { font: 400 clamp(3.3125rem, calc(11vw + 0.3125rem), 6.5625rem)/1 var(--font); letter-spacing: -0.04em; color: inherit; font-variant-numeric: tabular-nums; }
@@ -202,9 +211,10 @@
     .fs-card { transform: translateX(calc(var(--slide, 0) * 280px)); opacity: calc(1 - var(--slide, 0)); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s ease; }
   }
   @media (max-width: 760px) {
-    #factoids { padding-block: 100px; }
+    #factoids { padding-block: 0 100px; }
     .fs-cols { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-inline: 20px; }
-    .fs-statement { position: static; padding-right: 0; }
+    .fs-statement { position: static; padding: 2rem 1.25rem; max-width: none; }
+    .fs-statement > .h3 { max-width: none; }
     .fs-card { padding: 2rem 1.25rem; }
   }
   /* Science: two columns on the side inset. Left: label, headline, two paragraphs and an accordion like About's.
@@ -217,7 +227,25 @@
   .sci-copy > .section-label { margin-bottom: -0.75rem; } /* 12px over its headline, like every section */
   .sci-copy > .h2 { max-width: none; text-wrap: pretty; }
   .sci-copy > p:not(.h2) { max-width: none; } /* body runs the full width of the headline */
-  .sci-copy .accordion { justify-self: stretch; margin-top: 6px; } /* 30px under the last paragraph (the 24px column gap + 6px) */
+  /* Science accordions: two side by side (50/50), drawn like buttons (white, 2px corners, the nav link style, a plus at the
+     right). Open, the label stays at the top and the whole box turns white at 80% with the text under the label */
+  .sci-copy .sci-accs { justify-self: stretch; margin-top: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+  .sci-acc { border-radius: 2px; background: #fff; overflow: hidden; transition: background-color 0.25s ease; }
+  .sci-acc[open] { background: rgb(255 255 255 / 0.8); }
+  .sci-acc summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1.4rem; cursor: pointer; list-style: none;
+    font: 400 1.125rem/1.3 var(--font); letter-spacing: 0.01em; color: #292e37; transition: background-color 0.25s ease, color 0.25s ease; }
+  .sci-acc summary::-webkit-details-marker { display: none; }
+  /* Closed, the left one is lilac (white text) and the right one tar heel (dark ink text); on hover, a white 15% overlay */
+  .sci-acc:nth-child(1):not([open]) { background: var(--lilac); }
+  .sci-acc:nth-child(1):not([open]) summary { color: #fff; }
+  .sci-acc:nth-child(2):not([open]) { background: var(--tar-heel); }
+  .sci-acc:not([open]) summary:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.15); } /* a white 15% layer over the button's own color */
+  .sci-acc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sci-acc .acc-icon { width: 12px; height: 12px; stroke-width: 2; }
+  .sci-acc[open]:not(.closing) .acc-icon .v { transform: scaleY(0); } /* plus becomes minus */
+  .sci-acc-body { padding: 0.25rem 1.4rem 1.4rem; color: #292e37; }
+  .sci-acc-body p { margin: 0; font-size: 1.1875rem; line-height: 1.4; }
+  @media (max-width: 760px) { .sci-copy .sci-accs { grid-template-columns: minmax(0, 1fr); } }
   /* Right column: no image, just a soft light blue glow, the same 1200px as the News one, centered in the column. The
      column keeps a 600px box; the glow is drawn from its center so it spreads past it without making the section
      taller (the section clips it at the screen edges). It slides with the scroll (focusGlow() below): in from the
@@ -226,14 +254,15 @@
      of different sizes and positions, blurred so they melt into one */
   #science, #news {
     --glow-blob:
-      radial-gradient(34% 22% at 38% 44%, rgb(115 183 224 / 0.32), rgb(115 183 224 / 0)),
-      radial-gradient(24% 32% at 67% 61%, rgb(115 183 224 / 0.27), rgb(115 183 224 / 0)),
-      radial-gradient(22% 13% at 63% 24%, rgb(115 183 224 / 0.22), rgb(115 183 224 / 0)),
-      radial-gradient(17% 25% at 22% 71%, rgb(115 183 224 / 0.19), rgb(115 183 224 / 0)),
-      radial-gradient(15% 11% at 82% 38%, rgb(115 183 224 / 0.17), rgb(115 183 224 / 0)),
-      radial-gradient(21% 13% at 47% 82%, rgb(115 183 224 / 0.18), rgb(115 183 224 / 0));
+      radial-gradient(34% 22% at 38% 44%, rgb(115 183 224 / calc(0.32 * var(--glow-k, 1))), rgb(115 183 224 / 0)),
+      radial-gradient(24% 32% at 67% 61%, rgb(115 183 224 / calc(0.27 * var(--glow-k, 1))), rgb(115 183 224 / 0)),
+      radial-gradient(22% 13% at 63% 24%, rgb(115 183 224 / calc(0.22 * var(--glow-k, 1))), rgb(115 183 224 / 0)),
+      radial-gradient(17% 25% at 22% 71%, rgb(115 183 224 / calc(0.19 * var(--glow-k, 1))), rgb(115 183 224 / 0)),
+      radial-gradient(15% 11% at 82% 38%, rgb(115 183 224 / calc(0.17 * var(--glow-k, 1))), rgb(115 183 224 / 0)),
+      radial-gradient(21% 13% at 47% 82%, rgb(115 183 224 / calc(0.18 * var(--glow-k, 1))), rgb(115 183 224 / 0));
   }
   .sci-glow::before, #news::before { filter: blur(80px); }
+  #science { --glow-k: 1.6; } /* the Science glow 60% stronger than the News one (each ellipse's opacity × 1.6) */
   #science { overflow-x: clip; isolation: isolate; } /* the glow sits behind the copy, but above the section's own fill */
   /* The section reaches the screen edges (negative margins cancel the page gutter, padding puts the content back), so the
      glow is clipped at the edge of the screen, not 24px in from it */
@@ -247,7 +276,9 @@
     background: var(--glow-blob); }
   /* Right column: the TSLP x IL-33 illustration, with no box, on top of the glow, which keeps sliding behind it */
   .sci-glow, .sci-figure { grid-column: 2; grid-row: 1; }
-  .sci-figure { margin: 0; align-self: center; } /* no box: the diagram sits right on the glow */
+  /* the glow follows the diagram to the top: its 600px box is centered on the diagram (the diagram is min(column, 423px) wide, 535/423 as tall) */
+  .sci-glow { align-self: start; margin-top: calc(min(100%, 423px) * 535 / 423 / 2 - 300px); }
+  .sci-figure { margin: 0; align-self: start; } /* no box: the diagram sits right on the glow, held at the top of the row so it stays put when an accordion opens */
   .sci-figure img { display: block; width: 100%; height: auto; }
   /* The diagram tops out at its drawn size, 423 × 535px, and sits at the right of the column, on the same right edge
      as the Factoid cards */
@@ -456,7 +487,7 @@
   #pipeline .pl-item:last-child { border-radius: 0 0 10px 10px; }
   #pipeline .pl-slot { background: rgb(99 102 106 / 0.12); } /* the empty track of each progress bar: #63666a at 12% */
   #pipeline .pl-slot::after { background: var(--link); } /* the filled part of each progress bar, in the link blue */
-  #pipeline .pl-group-rows > .pl-row:nth-child(2) .pl-slot::after { background: #b5179e; } /* the second bar (Asthma) in magenta */
+  #pipeline .pl-group-rows > .pl-row:nth-child(2) .pl-slot::after { background: var(--lilac); } /* the second bar (Asthma) in lilac */
   /* Program name and its plus in the dark ink, turning light blue when the row is hovered or focused */
   #pipeline .pl-program { color: var(--ink); transition: color 0.2s ease; }
   #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: var(--tar-heel); }
@@ -663,7 +694,10 @@
   <section id="factoids" aria-label="Science highlights">
     <!-- Factoids: the statement on the left, the three factoids stacked on the right, each sliding in as you scroll -->
     <div class="fs-cols">
-      <p class="h3 fs-statement">COPD is the highest unmet need in respiratory diseases and potentially in all of inflammatory disease.</p>
+      <div class="fs-statement">
+        <p class="h3">COPD is the highest unmet need in respiratory diseases and potentially in all of inflammatory disease.</p>
+        <p class="fs-source">Source: American Lung Association.<br>COPD: Chronic Obstructive Pulmonary Disease.</p>
+      </div>
       <div class="fs-list">
         <div class="fs-card">
           <p class="h1">~40 M</p>
@@ -690,11 +724,19 @@
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
         <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
         <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit.</p>
-        <div class="accordion">
-          <div class="detail-body" id="science-more" hidden>
-            <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</p>
-          </div>
-          <button class="acc-toggle" type="button" aria-expanded="false" aria-controls="science-more"><span>More</span><svg class="acc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="v" d="M8 1V15"/></svg></button>
+        <div class="sci-accs">
+          <details class="sci-acc">
+            <summary><span>TSLP</span><svg class="acc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="v" d="M8 1V15"/></svg></summary>
+            <div class="sci-acc-body">
+              <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+            </div>
+          </details>
+          <details class="sci-acc">
+            <summary><span>IL-33</span><svg class="acc-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8H15"/><path class="v" d="M8 1V15"/></svg></summary>
+            <div class="sci-acc-body">
+              <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum.</p>
+            </div>
+          </details>
         </div>
       </div>
       <div class="sci-glow" aria-hidden="true"></div>
@@ -995,6 +1037,8 @@
   }
   // Pipeline rows (plus the row's top border, if it has one)
   table.querySelectorAll('.pl-item').forEach(item => softAccordion(item, item.querySelector('.pl-panel'), s => s.offsetHeight + item.clientTop));
+  // Science accordions (button style): the box eases between the label alone and the label plus its text
+  document.querySelectorAll('.sci-acc').forEach(item => softAccordion(item, item.querySelector('.sci-acc-body'), s => s.offsetHeight));
   // About and Science accordions: the button sits under the text, so the text opens above it. The block's height
   // animates between the button alone and the button plus the text; the label reads More, then Less
   document.querySelectorAll('.accordion:has(> .acc-toggle)').forEach(item => {
@@ -1337,7 +1381,7 @@
   }
 
   if ('IntersectionObserver' in window && motionOK()) {
-    const skip = '#hero, .site-foot, [data-reveal-01], .pinbar, dialog, option, .form-note, .person-photo, .split-img, details:not([open]) > :not(summary), .detail-body[hidden], .acc-toggle, .contact-form'; // image boxes, closed accordion text, the accordion labels and the form stay put
+    const skip = '#hero, .site-foot, [data-reveal-01], .pinbar, dialog, option, .form-note, .person-photo, .split-img, details:not([open]) > :not(summary), .detail-body[hidden], .acc-toggle, .sci-acc, .contact-form'; // image boxes, closed accordion text, the accordion labels and the form stay put
     // (a label sits in its accordion's clipped box: pushed 40px down to wait, it can be hidden from the observer and never come back)
     const blocks = new Set();
     const walker = document.createTreeWalker(document.querySelector('.wrap'), NodeFilter.SHOW_TEXT,
@@ -1652,7 +1696,7 @@
     const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     // About a third of the pixels take an accent color (at the same 70%), picked at random on each page load, tar heel most
     // often (3 in 5 of them); the rest stay white
-    const accents = ['rgb(181 23 158 / 0.7)', 'rgb(115 59 161 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)']; // #B5179E, #733BA1, tar heel #73B7E0 ×3
+    const accents = ['rgb(181 23 158 / 0.7)', 'rgb(115 59 161 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)']; // lilac #B5179E, #733BA1, tar heel #73B7E0 ×3
     const cells = Array.from({ length: rows * columns }, () => {
       const cell = document.createElement('span');
       cell.style.background = Math.random() < 0.35 ? accents[Math.floor(Math.random() * accents.length)] : color;

@@ -85,6 +85,7 @@
   --rule: rgb(0 0 0 / 0.12); /* lines and rules: a step darker than --line */
   --accent: var(--muted);
   --tar-heel: #73b7e0; /* tar heel, the light blue */
+  --lilac: #b5179e; /* lilac, the magenta */
   --link: var(--tar-heel);
   --acc-bg: rgb(231 231 231 / 0.5);
   --row-bg: #ffffff;
