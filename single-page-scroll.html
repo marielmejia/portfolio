@@ -181,12 +181,12 @@
      palette blue. */
   #factoids { background: transparent; color: var(--ink); padding-block: 180px; } /* light: no band, dark text on the page */
   /* Background: the photo (GettyImages-1316453720, flipped) filling the section edge to edge, under a black overlay at 10% */
-  #factoids { background: linear-gradient(rgb(75 143 184 / 0.15), rgb(75 143 184 / 0.15)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; }
+  #factoids { background: linear-gradient(to top, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 50%), linear-gradient(rgb(75 143 184 / 0.15), rgb(75 143 184 / 0.15)), url("work/GettyImages-1316453720-flipped%201.jpg") 50% 50% / cover no-repeat; } /* black 50% at the bottom fading to clear halfway up, over the 15% #4B8FB8 tint */
   #factoids { overflow-x: clip; } /* the pixel divider under it reaches a gutter past each side; clip it at the screen edge (clip, not hidden, so the sticky statement still sticks) */
   .fs-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); /* 60/40: the statement's column, then the cards' */ gap: var(--gutter); align-items: start; }
   @media (min-width: 761px) { .fs-cols { padding-inline: var(--inset-x); } }
   /* the statement stays put at the top of its column (no longer sticky as the cards scroll past) */
-  .fs-statement { position: static; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; font-weight: 200; } /* a narrower measure: at most 416px of text */
+  .fs-statement { position: static; margin: 0; padding-right: 64px; color: #fff; max-width: 480px; box-sizing: border-box; } /* a narrower measure: at most 416px of text */
   .fs-list { display: grid; gap: var(--gutter); overflow-x: clip; overflow-clip-margin: 0; } /* cards sliding in from the side don't widen the page */
   .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; color: #fff; } /* each card keeps its solid color the whole time, as it slides in and after; white text, no blur */
   /* Each card has its own solid fill, in order down the column */
@@ -605,10 +605,10 @@
   #team .person-role { color: var(--ink); } /* job titles in dark ink on the blue band, instead of the muted gray */
   #team .person .person-photo { margin: 0 0 1rem; }
   #team .person:focus-visible .person-photo { outline: 2px solid var(--link); outline-offset: 3px; }
-  /* Rollover: a soft blue gradient rises from the bottom of the photo and fades to clear 40% of the way up */
+  /* Rollover: a soft black gradient rises from the bottom of the photo and fades to clear 40% of the way up */
   #team .person-photo::after {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
-    background: linear-gradient(to top, rgb(115 183 224 / 0.75), rgb(115 183 224 / 0.3) 20%, rgb(115 183 224 / 0) 40%);
+    background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.3) 20%, rgb(0 0 0 / 0) 40%);
   }
   #team .person:is(:hover, :focus-visible) .person-photo::after { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { #team .person-photo::after { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
