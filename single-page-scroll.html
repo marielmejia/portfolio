@@ -341,7 +341,7 @@
   /* Cards, one under another: date with a short rule under it, headline, "Read More" */
   #news .news-stack { display: grid; gap: 0; }
   #news .news-stack .news-item { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 1rem; padding: 2rem; }
-  #news .news-stack .news-item time::after { content: ""; display: block; width: 30px; height: 3px; margin-top: 0.75rem; background: currentColor; }
+  #news .news-stack .news-item time::after { content: ""; display: block; width: 30px; height: 3px; margin-top: 0.75rem; background: currentColor; opacity: 0.5; } /* the short bar under the date, at 50% */
   @media (max-width: 760px) { #news .news-stack .news-item { padding: 1.5rem; } }
   /* News pages: plain numbers split by thin bars (1 | 2 | 3), left-aligned; the current page is white, the others dimmed */
   .news-pager { display: flex; justify-content: flex-start; align-items: center; margin-top: 2.5rem; }
@@ -389,7 +389,7 @@
   }
   /* The hero's video (in the same grayscale) over the image in Screen, so its light areas brighten the photo; it sits between
      the image and the 35% overlay (all three at z-index -1, painted in that order) */
-  #contact .contact-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: grayscale(1); mix-blend-mode: screen; }
+  #contact .contact-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: grayscale(1); mix-blend-mode: screen; opacity: 0.5; } /* at 50% */
   /* Cards: no fill, dark text, a rule underneath; the hover fills blue with white text */
   #news .news-item { background: transparent; border-bottom: 1px solid var(--rule); } /* no fill, a faint rule under each card */
   #news .news-item:first-child { border-top: 1px solid var(--rule); } /* and one over the first, so the list is ruled top and bottom */
@@ -412,14 +412,14 @@
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
     right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
   }
-  /* One soft light blue oval in the middle of the Pipeline band (and of Team), 3600 × 800px (scaled down on narrow
+  /* One soft light blue oval in the middle of the Pipeline band, 3600 × 800px (scaled down on narrow
      screens), the same blue and strength as the Focus and News glows. Drawn as a gradient with a long, eased falloff
      rather than a blurred shape, so the band's own edges contain it. */
-  #team { position: relative; } /* Team gets the same glow */
+  #team { position: relative; } /* no glow in Team */
   /* Team on a solid white band that runs the full screen width (painted out past the section's sides with a clipped
      shadow, so the layout stays put), with 200px of the band above and below the content */
   #team { background: #fff; box-shadow: 0 0 0 100vmax #fff; clip-path: inset(0 -100vmax); padding-block: 200px; }
-  #pipeline-section::after, #team::after {
+  #pipeline-section::after {
     content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; pointer-events: none;
     left: calc(-1 * max(var(--gutter), env(safe-area-inset-left, 0px)));
     right: calc(-1 * max(var(--gutter), env(safe-area-inset-right, 0px)));
