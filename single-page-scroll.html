@@ -286,7 +286,7 @@
      Its top edge sits 30px from the top of the window; it lines up with the page's left padding. */
   .pinbar-logo { position: absolute; top: 30px; left: calc(5% + 0.9 * var(--gutter)); display: block; line-height: 0; }
   @media (min-width: 761px) { .pinbar-logo { left: calc(max(var(--gutter), env(safe-area-inset-left, 0px)) + var(--inset-x)); } }
-  .pinbar-logo svg { display: block; height: 58px; width: auto; }
+  .pinbar-logo svg { display: block; height: 60px; width: auto; } /* 2px taller than before (58px); it sits outside the bar's flow, so the nav keeps its height */
   /* Light nav: the full-color logo (blue mark, slate wordmark), as in Airfield_Bio_Logo.svg. Over dark bands, and in dark mode, it stays one color with the text. */
   .pinbar.on-light .logo-mark { fill: var(--tar-heel); }
   .pinbar.on-light .logo-word { fill: #474c55; }
