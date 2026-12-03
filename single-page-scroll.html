@@ -45,14 +45,16 @@
   /* Hero → About parallax: the hero drifts down and fades out (to clear, by halfway) as About scrolls up over it, so About sits on top */
   #about { position: relative; z-index: 1; }
   /* About background: the antibody outlines in tar heel (a copy of antibodies_outlines_3.svg filled #73b7e0; a plain background
-     image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 20% (Overlay barely
+     image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 16% (Overlay barely
      showed on the near-white band), filling the section edge to edge behind the copy */
   #about::before {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: url("work/antibodies_outlines_3_tarheel.svg") 50% 0 / 100% auto no-repeat; /* fit to the width (its height follows), at the top */
-    mix-blend-mode: multiply; opacity: 0.2;
+    background: 50% 0 / 100% auto no-repeat; /* fit to the width (its height follows), at the top */
+    mix-blend-mode: multiply; opacity: 0.16;
     transform: scaleX(-1); /* flipped horizontally */
   }
+  /* Lazy loaded: the drawing is only fetched once About edges into view (the script below adds .bg-in) */
+  #about.bg-in::before { background-image: url("work/antibodies_outlines_3_tarheel.svg"); }
   #hero[data-st-01] { will-change: transform; }
   /* A flat mid-gray behind the white hero type, until the photo loads */
   #hero { background: #4a4f4c; }
@@ -399,15 +401,16 @@
   #contact .contact { margin: calc(180px - var(--gutter)) var(--inset-x); } /* 180px of image above and below (with the section's gutter), like the space under the News cards; the sides match the cards */
   @media (max-width: 760px) { #contact .contact { margin: 0; } }
   @media (min-width: 761px) { #contact .contact { padding: 60px; } } /* inner padding: 60px, down from the framework's 100px */
-  #contact .contact { background: rgb(0 0 0 / 0.18); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 8px; }
-  /* The image, still (no parallax), filling the section, under a light dark-ink overlay (#292e37 at 20%) */
-  #contact::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(41 46 55 / 0.35); } /* overlay raised from 20% to 35% */
+  #contact .contact { background: rgb(0 0 0 / 0.22); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-radius: 8px; }
+  /* The image, still (no parallax), with no dark overlay on top */
   #contact::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: url("work/Astral%20-%2014%201.jpg") 50% 50% / cover no-repeat;
+    background: url("work/Astral%20-%2014%201.jpg") 50% 50% / auto 100% no-repeat; /* fit to the height (its width follows), centered */
+    background-attachment: fixed; /* sized to the screen, not the (taller) section, so its height is the screen's;
+                                     iOS Safari ignores fixed and falls back to the section's height */
   }
   /* The hero's video (in the same grayscale) over the image in Screen, so its light areas brighten the photo; it sits between
-     the image and the 35% overlay (all three at z-index -1, painted in that order) */
+     the image and the panel (no dark overlay) */
   #contact .contact-video { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; pointer-events: none; filter: grayscale(1); mix-blend-mode: screen; opacity: 0.5; } /* at 50% */
   /* Cards: no fill, dark text, a rule underneath; the hover fills blue with white text */
   #news .news-item { background: transparent; border-bottom: 1px solid var(--rule); } /* no fill, a faint rule under each card */
@@ -1651,6 +1654,18 @@
       .to(glow, { x: 200, duration: 0.6 })
       .to(glow, { x: 1100, opacity: 0, ease: 'power2.in', duration: 1 });
   }
+
+  // Lazy load About's antibody drawing: add .bg-in (which sets the background image) as soon as About
+  // edges into view (it starts right at the fold, so that's on the first scroll), or straight away where IntersectionObserver isn't available
+  (() => {
+    const about = document.getElementById('about');
+    if (!about) return;
+    if (!('IntersectionObserver' in window)) return about.classList.add('bg-in');
+    const io = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { about.classList.add('bg-in'); io.disconnect(); }
+    }, { rootMargin: '0px 0px -1px 0px' });
+    io.observe(about);
+  })();
 
   // First run once DM Sans has loaded, so the lines are cut where they really break. If GSAP didn't load, or the
   // visitor prefers reduced motion, the text simply shows.
