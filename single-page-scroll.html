@@ -36,13 +36,13 @@
      the way down the screen, with the subhead (and Scroll for more) 40px under it; the last row takes up the rest */
   .hero-body { align-self: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: 66.667% auto auto 1fr; row-gap: 0; align-items: start; }
   .hero-body > h1 { grid-row: 2; }
-  /* Headline and subhead aligned right */
-  #hero .hero-body > h1 { text-align: right; } /* its box keeps the full width, so the fit script below can size it edge to edge */
+  /* Headline and subhead centered */
+  #hero .hero-body > h1 { text-align: center; justify-self: center; width: min(100%, 70vw); } /* its box is 70% of the screen, centered, and the fit script below sizes the line to that box, so the headline tops out at about 70% of the screen */
   #hero .hero-side { justify-self: stretch; }
-  #hero .hero-side > p { justify-self: end; text-align: right; }
-  #hero .hero-side > .hero-more { justify-self: center; } /* the Scroll for more circle, centered across the screen */
+  #hero .hero-side > p { justify-self: center; text-align: center; }
+  #hero .hero-side > .hero-more { position: absolute; left: 50%; bottom: 40px; margin: 0; transform: translateX(-50%); } /* the Scroll for more circle: centered across the screen, 40px up from the bottom of the hero */
   .hero-side { grid-row: 3; align-self: start; margin-top: 40px; }
-  /* Hero → About parallax: the hero drifts down and dims as About scrolls up over it, so About sits on top */
+  /* Hero → About parallax: the hero drifts down and fades out (to clear, by halfway) as About scrolls up over it, so About sits on top */
   #about { position: relative; z-index: 1; }
   /* About background: the antibody outlines in tar heel (a copy of antibodies_outlines_3.svg filled #73b7e0; a plain background
      image, since a CSS mask won't load when the page is opened straight from disk), blended in Multiply at 20% (Overlay barely
@@ -56,10 +56,11 @@
   #hero[data-st-01] { will-change: transform; }
   /* A flat mid-gray behind the white hero type, until the photo loads */
   #hero { background: #4a4f4c; }
-  /* The background photo (GettyImages-1316453720-flipped 1, in the .hero-video slot: cover, edge to edge), in full color */
-  /* The video (Sequence 01), in black and white, over the photo in Screen, so its light movement brightens the photo */
-  #hero .hero-anim { filter: grayscale(1); mix-blend-mode: screen; opacity: 0.5; } /* at 50% */
-  @media (max-width: 760px) { .hero-side > .h4 { display: none; } }
+  /* The background photo (GettyImages-1316453720-flipped 1, in the .hero-video slot), in full color, covering the hero edge
+     to edge and anchored at the left, so any crop comes off the right (or top and bottom on wide screens) */
+  #hero #hero-photo { object-fit: cover; object-position: 0 50%; }
+  /* No subhead on phones and on iPads held upright (portrait, up to the 12.9" iPad Pro's 1024px) */
+  @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) { .hero-side > .h4 { display: none; } }
   /* Phones: the headline and Scroll for more start on the logo's left edge (the logo sits 5% + 0.9 gutter in from the
      screen; the hero already pads one gutter, so the copy adds the rest) */
   @media (max-width: 760px) { .hero-body { padding-inline: calc(5vw - 0.1 * var(--gutter)); } } /* phones: no subhead, just Scroll for more under the headline area */
@@ -74,11 +75,11 @@
   #hero h1 .hl-in, #hero h1 .hl-up { display: inline-block; }
   #hero h1 .hl-in { color: #3d424b; } /* "A breath of fresh" */
   #hero .hero-side p { color: #3d424b; } /* the subhead, solid in the same gray */
-  #hero .hero-side p { max-width: none; white-space: nowrap; font-size: min(1.75rem, 2.4vw); text-wrap: nowrap; } /* the subhead on one line under the headline: H4 size, scaled down on narrower screens so the line (about 36em long) always fits */
+  #hero .hero-side p { max-width: none; white-space: nowrap; text-wrap: nowrap; font: 400 min(1.25rem, 2.4vw)/1.3 var(--font); letter-spacing: -0.01em; } /* the subhead on one line under the headline, in the Team name style (400, 20px, -1%), scaled down only if a narrow screen needs it */
   /* "Scroll for more": a link in the Label style (uppercase) with a small down arrow, 40px under the subhead (the
      column's 24px gap + 16px). It glides down to About */
-  /* Scroll for more: a down arrowhead inside a 48px white circle (1px line, like the bio's boxed arrows); light blue on hover, and the arrow nudges down */
-  #hero .hero-more { margin: 1rem 0 0; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 50%; color: #3d424b; background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color 0.25s ease; } /* white at 12% inside, blurring the video behind */
+  /* Scroll for more: a down arrowhead inside a 40px white circle (1px line, like the bio's boxed arrows); light blue on hover, and the arrow nudges down */
+  #hero .hero-more { margin: 1rem 0 0; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgb(255 255 255 / 0.12); border-radius: 50%; color: #3d424b; background: rgb(255 255 255 / 0.12); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); transition: background-color 0.25s ease; } /* white at 12% inside, blurring the video behind */
   #hero .hero-more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 0.25s ease; }
   #hero .hero-more:hover svg, #hero .hero-more:focus-visible svg { transform: translateY(3px); }
   #hero .hero-more:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.24); } /* hover: the fill doubles to 24%; the arrow stays white */
@@ -160,7 +161,7 @@
   .fs-list { display: grid; gap: var(--gutter); overflow-x: clip; overflow-clip-margin: 0; } /* cards sliding in from the side don't widen the page */
   .fs-card { display: grid; gap: 1rem; padding: 2.5rem 2rem; color: #fff; } /* each card keeps its solid color the whole time, as it slides in and after; white text, no blur */
   /* Each card has its own solid fill, in order down the column */
-  .fs-card:nth-child(3n + 1) { background: #733ba1; } /* purple, magenta, blue */
+  .fs-card:nth-child(3n + 1) { background: var(--tar-heel); } /* tar heel, lilac, blue */
   .fs-card:nth-child(3n + 2) { background: var(--lilac); }
   .fs-card:nth-child(3n + 3) { background: #4261ed; }
   .fs-card > p { margin: 0; max-width: none; }
@@ -207,6 +208,24 @@
   .sci-acc[open]:not(.closing) .acc-icon .v { transform: scaleY(0); } /* plus becomes minus */
   .sci-acc-body { padding: 1.2rem 1.4rem 1.4rem; color: #292e37; } /* clear of the colored tab above */
   .sci-acc-body p { margin: 0; font-size: 1.1875rem; line-height: 1.4; }
+  /* Scientific Publications, under the Science columns, on the same side inset: the title (H3) on the left and See All
+     at the right of one row, then three cards side by side (stacked on phones). The cards follow the News cards (date
+     in the label style with the short bar under it), with the sentence in the Team name style and the author and source
+     in Small text, on white at 80% */
+  #science > .sci-pubs { padding-inline: var(--inset-x); margin-top: 180px; }
+  .pubs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 2rem; }
+  .pubs-head .h3 { margin: 0; }
+  .pubs-all { border-radius: 2px; font: 400 1.125rem/1.3 var(--font); letter-spacing: 0.01em; text-transform: none; } /* the Submit button's shape, in the nav link style */
+  .pubs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+  .pub-card { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; border-radius: 2px; background: rgb(255 255 255 / 0.8); color: var(--ink); text-decoration: none; transition: background-color 0.3s ease; }
+  .pub-card:is(:hover, :focus-visible) { background: #fff; }
+  .pub-card time { color: inherit; }
+  .pub-card time::after { content: ""; display: block; width: 30px; height: 3px; margin-top: 0.75rem; background: currentColor; opacity: 0.5; } /* the News card's short bar */
+  .pub-title { margin: 0; max-width: none; font: 400 1.25rem/1.3 var(--font); letter-spacing: -0.01em; text-wrap: pretty; } /* Team name style */
+  .pub-meta { margin: auto 0 0; display: grid; gap: 0.25rem; font: 300 1rem/1.3 var(--font); letter-spacing: 0.01em; } /* Small text, at the bottom of the card */
+  .pub-source { color: var(--muted); }
+  @media (max-width: 1024px) { .pubs-list { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { #science > .sci-pubs { padding-inline: 20px; margin-top: 80px; } .pub-card { padding: 1.5rem; } }
   /* Right column: no image, just a soft light blue glow, the same 1200px as the News one, centered in the column. The
      column keeps a 600px box; the glow is drawn from its center so it spreads past it without making the section
      taller (the section clips it at the screen edges). It slides with the scroll (focusGlow() below): in from the
@@ -636,9 +655,8 @@
 </div>
 
 <div class="wrap page-in" id="top">
-  <header class="hero" id="hero" data-st-01="parallax" data-st-opacity="0.5" data-st-overlay="#fff">
+  <header class="hero" id="hero" data-st-01="parallax" data-st-fadeout data-st-fade="0.5">
     <img class="hero-video" id="hero-photo" src="work/GettyImages-1316453720-flipped%201.jpg" alt="" aria-hidden="true">
-    <video class="hero-video hero-anim" id="hero-video" src="work/Sequence%2001%20web.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="hero-body">
       <h1><span class="hl-in">A</span> <span class="hl-in">breath</span> <span class="hl-in">of</span> <span class="hl-in">fresh</span> <span class="hl-up"><strong>ingenuity</strong></span></h1>
       <div class="hero-side">
@@ -719,6 +737,30 @@
         <img src="work/TSLPxIL-33.svg" width="423" height="535" alt="Diagram of the TSLP and IL-33 inflammatory pathways">
       </figure>
     </div>
+      <div class="sci-pubs" role="region" aria-labelledby="pubs-title">
+        <!-- Scientific Publications: a title and See All on one row, then three cards in the News card style -->
+        <div class="pubs-head">
+          <h3 id="pubs-title" class="h3">Scientific Publications</h3>
+          <a class="button pubs-all" href="#">See All</a>
+        </div>
+        <div class="pubs-list">
+          <a class="pub-card" href="#">
+            <time class="label" datetime="2026-09-15">September 15, 2026</time>
+            <p class="pub-title">Dual blockade of TSLP and IL-33 reduces airway inflammation in preclinical models of COPD.</p>
+            <p class="pub-meta"><span class="pub-author">Name Surname, Name Surname, et al.</span><span class="pub-source">Journal of Allergy and Clinical Immunology</span></p>
+          </a>
+          <a class="pub-card" href="#">
+            <time class="label" datetime="2026-05-02">May 2, 2026</time>
+            <p class="pub-title">A bispecific antibody targeting two alarmins shows durable suppression of type 2 and non-type 2 inflammation.</p>
+            <p class="pub-meta"><span class="pub-author">Name Surname, Name Surname, et al.</span><span class="pub-source">American Journal of Respiratory and Critical Care Medicine</span></p>
+          </a>
+          <a class="pub-card" href="#">
+            <time class="label" datetime="2025-11-20">November 20, 2025</time>
+            <p class="pub-title">Epithelial cytokines as upstream drivers of exacerbations in chronic obstructive pulmonary disease.</p>
+            <p class="pub-meta"><span class="pub-author">Name Surname, Name Surname, et al.</span><span class="pub-source">European Respiratory Journal</span></p>
+          </a>
+        </div>
+      </div>
   </section>
 
   <section id="pipeline-section" aria-labelledby="pipeline-title">
@@ -855,21 +897,6 @@
     if (document.fonts) document.fonts.ready.then(fit);
     addEventListener('resize', fit);
   })();
-
-  // Hero video: muted autoplay; phones can skip autoplay (Low Power Mode, data saver), so it asks again once loaded,
-  // when the tab comes back into view, and on the first tap, click or scroll
-  {
-    const v = document.getElementById('hero-video');
-    v.muted = true; v.defaultMuted = true;
-    const play = () => { if (v.paused) v.play().catch(() => {}); };
-    play();
-    v.addEventListener('loadeddata', play);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
-    const gestures = ['touchend', 'click', 'pointerdown', 'scroll', 'keydown'];
-    gestures.forEach(t => addEventListener(t, play, { passive: true }));
-    v.addEventListener('playing', () => gestures.forEach(t => removeEventListener(t, play)), { once: true });
-    addEventListener('pageshow', play);
-  }
 
   // Contact video: plays only while Contact is on screen (it loads nothing but its first frame until then)
   {
@@ -1480,7 +1507,9 @@
 
   // Section Transition 01: data-st-01="parallax" moves a section down while the next one scrolls up over it,
   // "pin" holds it in place, "reveal" uncovers it from behind the section before. data-st-y sets the distance,
-  // data-st-opacity (0–1) fades in an overlay, data-st-overlay sets its color. Phones (768px and under) get "pin"
+  // data-st-opacity (0–1) fades in an overlay, data-st-overlay sets its color, data-st-fade (0–1, default 1) the share of the
+  // scroll the fade takes (0.5: fully faded halfway through, twice as fast). data-st-fadeout fades the section itself out
+  // (to fully transparent) instead of laying an overlay over it. Phones (768px and under) get "pin"
   // instead of "parallax" (mobile strategy "simplify").
   function sectionTransition01(scopeOrConfig = document, maybeConfig = {}) {
     const DEFAULT_CONFIG = {
@@ -1502,6 +1531,7 @@
       return Math.max(0, Math.min(1, opacityValue));
     };
     const getOverlayColor = (section, fallback) => section.dataset.stOverlay || fallback;
+    const getFade = (section) => { const f = parseFloat(section.dataset.stFade || ''); return Number.isNaN(f) ? 1 : Math.max(0.05, Math.min(1, f)); };
     const getOverlayElement = (section, color) => {
       let overlay = section.querySelector("[data-st-overlay-el]");
       if (!overlay) {
@@ -1576,10 +1606,16 @@
         // clamp(): on phones the next section's top can already sit above the bottom of the (toolbar-shortened) screen when
         // the page loads, which would start the pin before the top of the page and fix the section that much too low
         ScrollTrigger.create({ trigger: nextSection, start: "clamp(top bottom)", end: "top top", pin: section, pinSpacing: false });
+        if (configuredMode === "parallax" && section.hasAttribute("data-st-fadeout")) {
+          resetOverlay(section);
+          gsap.timeline({ scrollTrigger: { trigger: nextSection, start: "clamp(top bottom)", end: "top top", scrub: true } })
+            .fromTo(section, { opacity: 1 }, { opacity: 0, ease: "none", duration: getFade(section) }, 0).to({}, { duration: 1 }, 0);
+          return;
+        }
         if (configuredMode === "parallax" && opacity !== null) {
           const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
           gsap.timeline({ scrollTrigger: { trigger: nextSection, start: "clamp(top bottom)", end: "top top", scrub: true } })
-            .to(overlay, { opacity, ease: "none" }, 0);
+            .to(overlay, { opacity, ease: "none", duration: getFade(section) }, 0).to({}, { duration: 1 }, 0);
           return;
         }
         resetOverlay(section);
@@ -1587,14 +1623,19 @@
       }
 
       const scrollTrigger = { trigger: nextSection, start: "top bottom", end: "top top", scrub: true };
-      const tween = { y, ease: "none", force3D: true };
+      const tween = { y, ease: "none", force3D: true, duration: 1 };
+      if (section.hasAttribute("data-st-fadeout")) {
+        resetOverlay(section);
+        gsap.timeline({ scrollTrigger }).to(section, tween, 0).fromTo(section, { opacity: 1 }, { opacity: 0, ease: "none", duration: getFade(section) }, 0);
+        return;
+      }
       if (opacity === null) {
         resetOverlay(section);
         gsap.to(section, { ...tween, scrollTrigger });
         return;
       }
       const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-      gsap.timeline({ scrollTrigger }).to(section, tween, 0).to(overlay, { opacity, ease: "none" }, 0);
+      gsap.timeline({ scrollTrigger }).to(section, tween, 0).to(overlay, { opacity, ease: "none", duration: getFade(section) }, 0);
     });
   }
 
