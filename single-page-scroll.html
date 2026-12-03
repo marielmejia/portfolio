@@ -86,13 +86,16 @@
   #hero .hero-more:hover svg, #hero .hero-more:focus-visible svg { transform: translateY(3px); }
   #hero .hero-more:is(:hover, :focus-visible) { background: rgb(255 255 255 / 0.24); } /* hover: the fill doubles to 24%; the arrow stays white */
   @keyframes hl-in { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: none; } }
-  @keyframes hl-up { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+  @keyframes hl-up { from { opacity: 0; transform: translateY(1.1em); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: no-preference) {
     #hero h1 .hl-in { animation: hl-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both; }
-    #hero h1 .hl-up { animation: hl-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.9s both; }
+    #hero h1 .hl-up { animation: hl-up 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s both; } /* "ingenuity" waits 0.4s after "A breath of fresh" lands (was overlapping it), then rises from 1.1em down (was 0.6em) */
   }
   /* Light version: the hero type in white (headline, subhead and Scroll for more); "ingenuity" too */
   #hero, #hero h1 .hl-in, #hero .hero-side p, #hero .hero-more { color: #fff; }
+  /* The Scroll for more circle in tar heel with a dark ink arrow; on hover a white 20% layer lightens it and the arrow nudges down */
+  #hero .hero-more { background: var(--tar-heel); border-color: transparent; color: #292e37; }
+  #hero .hero-more:is(:hover, :focus-visible) { background: linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.2)) var(--tar-heel); }
   #hero h1 strong { font-weight: 700; } /* the bold word, in bold (700) */
   /* 1024px and up the whole headline sits on one line (the script below sizes it to fill the content area). Below
      that it keeps the full H1 size and wraps */
@@ -218,6 +221,7 @@
   .pubs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; margin-bottom: 2rem; }
   .pubs-head .h3 { margin: 0; }
   .pubs-all { border-radius: 2px; font: 400 1.125rem/1.3 var(--font); letter-spacing: 0.01em; text-transform: none; } /* the Submit button's shape, in the nav link style */
+  .pubs-all:not(:hover, :focus-visible) { color: var(--ink); } /* dark ink text on the tar heel button; the hover stays as it was */
   .pubs-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
   .pub-card { display: flex; flex-direction: column; gap: 1rem; padding: 2rem; border-radius: 2px; background: rgb(255 255 255 / 0.8); color: var(--ink); text-decoration: none; transition: background-color 0.3s ease; }
   .pub-card:is(:hover, :focus-visible) { background: #fff; }
@@ -292,6 +296,7 @@
   /* The bar grows to hold the logo: 30px above it, 58px logo, 30px below (118px); the links share its center. */
   .pinbar { min-height: 118px; }
   .pinbar nav a + a { border-left: 0; } /* no vertical rules between the nav links */
+  .pinbar nav a::before { background: var(--tar-heel); } /* the hover bar in tar heel (was the bottom rule's gray), like the active bar */
   .pinbar { grid-template-columns: minmax(0, 1fr) auto; }
   .pinbar nav { justify-self: end; }
   @media (max-width: 1024px) { .menu-toggle { grid-column: 2; } }
