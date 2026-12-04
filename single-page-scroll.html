@@ -99,6 +99,10 @@
   #hero h1 strong { font-weight: 700; } /* the bold word, in bold (700) */
   /* 1024px and up the whole headline sits on one line (the script below sizes it to fill the content area). Below
      that it keeps the full H1 size and wraps */
+  /* Phones: "A breath of fresh" on one line and "ingenuity" under it, using the full width; the fit script below shrinks the
+     type if that line would still be too wide */
+  .hl-br { display: none; }
+  @media (max-width: 760px) { #hero .hero-body > h1 { width: 100%; white-space: nowrap; } .hl-br { display: inline; } }
   @media (min-width: 1024px) { #hero h1 { max-width: none; white-space: nowrap; font-size: min(clamp(3.3125rem, calc(11vw + 0.3125rem), 6.5625rem), 5.8vw); } }
   /* the bar's strokes (bottom rule, dividers, hover line) over the hero and light sections: black at 10%
      (dark mode keeps its own rule color) */
@@ -666,7 +670,7 @@
   <header class="hero" id="hero" data-st-01="parallax" data-st-fadeout data-st-fade="0.5">
     <img class="hero-video" id="hero-photo" src="work/GettyImages-1316453720-flipped%201.jpg" alt="" aria-hidden="true">
     <div class="hero-body">
-      <h1><span class="hl-in">A</span> <span class="hl-in">breath</span> <span class="hl-in">of</span> <span class="hl-in">fresh</span> <span class="hl-up"><strong>ingenuity</strong></span></h1>
+      <h1><span class="hl-in">A</span> <span class="hl-in">breath</span> <span class="hl-in">of</span> <span class="hl-in">fresh</span><br class="hl-br"> <span class="hl-up"><strong>ingenuity</strong></span></h1>
       <div class="hero-side">
         <p class="h4">We are advancing novel biologics to transform the treatment of inflammatory diseases.</p>
         <a class="hero-more" href="#about" aria-label="Scroll for more"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5L8 11L14 5"/></svg></a>
@@ -891,9 +895,17 @@
   // Hero headline, 1024px and up: sized so the one line runs exactly the width of the content area, edge to edge.
   // It measures the line at its current size (offsetWidth ignores the load-in slide) and scales the size to match.
   (() => {
-    const h1 = document.querySelector('#hero h1'), wide = matchMedia('(min-width: 1024px)');
+    const h1 = document.querySelector('#hero h1'), wide = matchMedia('(min-width: 1024px)'), phone = matchMedia('(max-width: 760px)');
     const fit = () => {
       h1.style.fontSize = '';
+      if (phone.matches) { // phones: shrink (never grow) so "A breath of fresh", the longer line, fits the width
+        const room = h1.clientWidth;
+        h1.style.width = 'max-content';
+        const text = h1.offsetWidth, size = parseFloat(getComputedStyle(h1).fontSize);
+        h1.style.width = '';
+        if (text > room) h1.style.fontSize = (size * room / text).toFixed(2) + 'px';
+        return;
+      }
       if (!wide.matches) return;
       const room = h1.clientWidth;                     // the content area's width (the headline's own box)
       h1.style.width = 'max-content';
