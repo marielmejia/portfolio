@@ -261,6 +261,7 @@
     padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
   }
   .sci-glow { position: relative; z-index: -1; place-self: center; width: 600px; aspect-ratio: 1; max-width: none; pointer-events: none; }
+  .sci-glow { will-change: transform, opacity; } /* its own layer: Safari draws the 80px blur once and just slides and fades it, instead of redrawing it every frame */
   .sci-glow::before { content: ""; position: absolute; top: 50%; left: 50%; width: 1200px; max-width: 160vw; aspect-ratio: 1;
     transform: translate(-50%, -50%);
     background: var(--glow-blob); }
@@ -1739,7 +1740,7 @@
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     Object.assign(layer.style, {
-      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0, // no blend mode: Safari stops redrawing a Multiply layer after its first pass, so the colors below are pre-mixed instead
+      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0, transform: 'translateZ(0)', // on its own layer, so redrawing the pixels doesn't redraw the section around them; no blend mode: Safari stops redrawing a Multiply layer after its first pass, so the colors below are pre-mixed instead
       display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`
     });
     pipeline.append(layer);
