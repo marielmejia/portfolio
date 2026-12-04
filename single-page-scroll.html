@@ -196,7 +196,7 @@
   .sci-copy > p:not(.h2) { max-width: none; } /* body runs the full width of the headline */
   /* Science accordions: two stacked, drawn like buttons (white, 2px corners, the nav link style, a plus at the
      right). Open, the label stays at the top and the whole box turns white at 80% with the text under the label */
-  .sci-copy .sci-accs { justify-self: stretch; margin-top: 6px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; } /* stacked, one above the other, full width */
+  .sci-copy .sci-accs { justify-self: stretch; margin-top: 26px; /* 50px under the paragraph with the 24px gap (was 30px) */ display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: start; } /* stacked, one above the other, full width */
   .sci-acc { border-radius: 2px; background: #fff; overflow: hidden; transition: background-color 0.25s ease; }
   .sci-acc[open] { background: rgb(255 255 255 / 0.8); }
   .sci-acc summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1.4rem; cursor: pointer; list-style: none;
@@ -211,7 +211,7 @@
   .sci-acc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sci-acc .acc-icon { width: 12px; height: 12px; stroke-width: 2; }
   .sci-acc[open]:not(.closing) .acc-icon .v { transform: scaleY(0); } /* plus becomes minus */
-  .sci-acc-body { padding: 1.2rem 1.4rem 1.4rem; color: #292e37; } /* clear of the colored tab above */
+  .sci-acc-body { padding: 2rem; color: #292e37; } /* 32px on all four sides (was 19px top, 22px sides and bottom) */
   .sci-acc-body p { margin: 0; font-size: 1.1875rem; line-height: 1.4; }
   /* Scientific Publications, under the Science columns, on the same side inset: the title (H3) on the left and See All
      at the right of one row, then three cards side by side (stacked on phones). The cards follow the News cards (date
