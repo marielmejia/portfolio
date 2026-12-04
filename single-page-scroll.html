@@ -1685,6 +1685,17 @@
     io.observe(about);
   })();
 
+  // The pixel divider under Science starts on its own, as soon as GSAP is here: it doesn't wait for the fonts or the page's
+  // entrance like the effects below, and an error in one of those can't stop it. Once the entrance has landed (it moves the
+  // page up to 200px while it plays) every scroll position is measured again.
+  (() => {
+    if (!window.gsap || !window.ScrollTrigger || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+    try { pipelinePixels(); } catch (e) { console.error('Pixel divider:', e); return; }
+    const wrap = document.querySelector('.wrap');
+    Promise.all(wrap.getAnimations().map(a => a.finished.catch(() => {}))).then(() => ScrollTrigger.refresh());
+  })();
+
   // First run once DM Sans has loaded, so the lines are cut where they really break. If GSAP didn't load, or the
   // visitor prefers reduced motion, the text simply shows.
   (async () => {
@@ -1702,7 +1713,6 @@
     sectionTransition01();
     heroTextFade();
     focusGlow();
-    pipelinePixels();
     // Re-measure every scroll effect when the page's height changes after load (the About accordion opening or
     // closing, images settling): otherwise the Science pin keeps its old start and jumps by the difference.
     // Waits for the change to finish (the accordion animates) and ignores the pin's own spacing changes.
@@ -1723,7 +1733,7 @@
     ['science'].forEach(id => { const el = document.getElementById(id); if (el) pixelDivider(el); });
   }
   function pixelDivider(pipeline) {
-    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.7)', spread = 3; // white at 70%, like the Pipeline chart, against the #ecf2f5 page
+    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.3)', spread = 3; // white at 30% (was 70%), against the #ecf2f5 page
     const rows = 4; // a fixed 10 × 4 grid, so the whole strip scales with its width
     pipeline.style.position = 'relative';
     const layer = document.createElement('div');
