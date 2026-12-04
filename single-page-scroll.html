@@ -1733,13 +1733,13 @@
     ['science'].forEach(id => { const el = document.getElementById(id); if (el) pixelDivider(el); });
   }
   function pixelDivider(pipeline) {
-    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.3)', spread = 3; // white at 30% (was 70%), against the #ecf2f5 page
+    const columns = 10, aspect = 0.15, color = 'rgb(255 255 255 / 0.3)', spread = 3; // the white pixels: white at 30%, visible now that there's no Multiply
     const rows = 4; // a fixed 10 × 4 grid, so the whole strip scales with its width
     pipeline.style.position = 'relative';
     const layer = document.createElement('div');
     layer.setAttribute('aria-hidden', 'true');
     Object.assign(layer.style, {
-      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0, mixBlendMode: 'multiply', // the strip multiplies onto the page behind it
+      position: 'absolute', top: '100%', zIndex: 1, pointerEvents: 'none', padding: 0, // no blend mode: Safari stops redrawing a Multiply layer after its first pass, so the colors below are pre-mixed instead
       display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gridTemplateRows: `repeat(${rows}, 1fr)`
     });
     pipeline.append(layer);
@@ -1761,7 +1761,7 @@
     const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
     // About a third of the pixels take an accent color (at the same 70%), picked at random on each page load, tar heel most
     // often (3 in 5 of them); the rest stay white
-    const accents = ['rgb(181 23 158 / 0.7)', 'rgb(115 59 161 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)', 'rgb(115 183 224 / 0.7)']; // lilac #B5179E, #733BA1, tar heel #73B7E0 ×3
+    const accents = ['#bc58b4', '#9170b6', '#91c2e0', '#91c2e0', '#91c2e0']; // lilac #B5179E, #733BA1 and tar heel #73B7E0 (×3), each at 70% in Multiply over the #ecf2f5 page, worked out in advance
     const cells = Array.from({ length: rows * columns }, () => {
       const cell = document.createElement('span');
       cell.style.background = Math.random() < 0.35 ? accents[Math.floor(Math.random() * accents.length)] : color;
