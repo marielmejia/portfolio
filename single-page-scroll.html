@@ -652,14 +652,17 @@
   }
   #team .person:is(:hover, :focus-visible) .person-photo::after { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { #team .person-photo::after { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
-  /* Phones: tighter top and bottom padding on every section but Contact, and around the pixel divider (its 80px under the
-     strip is set by the script) */
+  /* Phones: one rhythm for every section but Contact. 120px from the end of one section's content to the start of the next,
+     and where the background changes (the hero photo, Team's white band, Contact's image) the edge sits halfway, 60px from
+     the content on each side. The pixel divider sits in the 120px between Science and Pipeline, 60px clear on each side
+     (the 60px under it is set by the script). Contact keeps its own spacing. */
   @media (max-width: 760px) {
-    #about { padding-block: 60px; }                    /* was 100px */
-    #science { padding-bottom: 80px; }                 /* above the pixel divider; was 160px */
-    #pipeline-section { padding-top: 40px; }           /* was 80px */
-    #team { padding-block: 80px; }                     /* was 200px */
-    #news { padding-top: 60px; padding-bottom: 100px; } /* was 100px and 180px */
+    .wrap > section + section { margin-top: calc(60px - 4.5rem); } /* 60px between sections' boxes (was 180px); Contact and Pipeline set their own */
+    #about { padding-block: 60px; }                     /* 60px under the hero photo; + 60px to Science */
+    #science { padding-bottom: 60px; }                  /* down to the pixel divider */
+    #pipeline-section { padding-top: 0; }               /* 60px under the divider, from the script */
+    #team { padding-block: 60px; }                      /* inside the white band, top and bottom */
+    #news { padding-top: 0; padding-bottom: 60px; }     /* 60px after Team's band; 60px down to Contact's image */
   }
 </style>
 
@@ -1764,7 +1767,7 @@
       Object.assign(layer.style, { left: left + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
       // 160px clear under the strip before the Pipeline band, matching the 160px above it (the 4.5rem is the page's own gap)
       const next = document.getElementById('pipeline-section');
-      if (next) next.style.marginTop = `calc(${height + (matchMedia('(max-width: 760px)').matches ? 80 : 160)}px - 4.5rem)`; // 80px on phones
+      if (next) next.style.marginTop = `calc(${height + (matchMedia('(max-width: 760px)').matches ? 60 : 160)}px - 4.5rem)`; // 60px on phones
     };
     span();
     addEventListener('resize', span);
