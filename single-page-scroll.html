@@ -652,6 +652,15 @@
   }
   #team .person:is(:hover, :focus-visible) .person-photo::after { opacity: 1; }
   @media (prefers-reduced-motion: no-preference) { #team .person-photo::after { transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); } }
+  /* Phones: tighter top and bottom padding on every section but Contact, and around the pixel divider (its 80px under the
+     strip is set by the script) */
+  @media (max-width: 760px) {
+    #about { padding-block: 60px; }                    /* was 100px */
+    #science { padding-bottom: 80px; }                 /* above the pixel divider; was 160px */
+    #pipeline-section { padding-top: 40px; }           /* was 80px */
+    #team { padding-block: 80px; }                     /* was 200px */
+    #news { padding-top: 60px; padding-bottom: 100px; } /* was 100px and 180px */
+  }
 </style>
 
 <div class="topbar pinbar" id="pinbar">
@@ -1755,7 +1764,7 @@
       Object.assign(layer.style, { left: left + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
       // 160px clear under the strip before the Pipeline band, matching the 160px above it (the 4.5rem is the page's own gap)
       const next = document.getElementById('pipeline-section');
-      if (next) next.style.marginTop = `calc(${height + 160}px - 4.5rem)`;
+      if (next) next.style.marginTop = `calc(${height + (matchMedia('(max-width: 760px)').matches ? 80 : 160)}px - 4.5rem)`; // 80px on phones
     };
     span();
     addEventListener('resize', span);
