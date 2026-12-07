@@ -45,7 +45,7 @@
      .section-label   a section's name, in a pill of its own color
      .section-head    row that holds a section label
      .accordion       <details> with a rule on top and a plus that turns into a minus
-     .ar              line chevron icon (.r right, .l left, .u up)
+     .ar              line chevron icon (.r right, .l left, .u up, .ne up-right for links that open a new window)
      .pipeline        five-slot progress table (program, indication, stages)
      .tabs            row of label-style tab buttons (ink text, blue line under the selected one)
      .team-grid       grid of .person cards (ink panel slides in on hover)
@@ -173,11 +173,12 @@ header { display: grid; gap: 1.75rem; }
 
 /* ---------- Icons: line chevrons ---------- */
 /* Markup: <svg class="ar r" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2L11 8L5 14"/></svg>
-   right  M5 2L11 8L5 14   left  M11 2L5 8L11 14   up  M2 11L8 5L14 11   up-right  M4 4H12V12 */
+   right  M5 2L11 8L5 14   left  M11 2L5 8L11 14   up  M2 11L8 5L14 11   up-right (.ne)  M4 12L12 4M5 4H12V11 */
 .ar { display: inline-block; width: 0.6em; height: 0.6em; vertical-align: 0; overflow: visible; fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: square; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
 .ar.r { margin-left: 0.35em; }
 .ar.l { margin-right: 0.35em; }
 .ar.u { margin-left: 0.35em; }
+.ar.ne { margin-left: 0.3em; width: 0.5em; height: 0.5em; vertical-align: 0.1em; stroke-width: 3; } /* up-right arrow: opens in a new window */
 
 
 /* ---------- About text ---------- */

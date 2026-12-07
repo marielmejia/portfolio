@@ -402,6 +402,7 @@
   #contact .field :user-invalid { border-color: #FF3434; }
   /* Map link under the address: opens Google Maps in a new window */
   #contact .map-link { display: inline-block; margin-top: 0.5rem; color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
+  #contact .map-link:is(:hover, :focus-visible) { color: var(--tar-heel); } /* the word, its underline and the arrow turn tar heel */
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* read by screen readers, not shown */
   #contact .field:has(:required) > .label::after { content: " *"; } /* Name, Email, Reason for inquiry and Message are required */
   /* The hints in the fields (and the dropdown before a choice is made) in white at 40% */
@@ -666,6 +667,8 @@
   #team .tab[aria-selected="true"] { color: var(--ink); }
   #team .tab[aria-selected="true"]::after { background: var(--tar-heel); } /* the selected tab's bar in tar heel */
   #team .person-name { color: var(--ink); } /* names in dark ink on the white band, like the titles */
+  #team .person:is(:hover, :focus-visible) .person-name { color: var(--tar-heel); } /* the name turns tar heel on hover, with the photo's hover */
+  @media (prefers-reduced-motion: no-preference) { #team .person-name { transition: color 0.3s ease; } }
   #team .person-role { color: var(--ink); } /* job titles in dark ink on the blue band, instead of the muted gray */
   #team .person .person-photo { margin: 0 0 1rem; }
   #team .person:focus-visible .person-photo { outline: 2px solid var(--link); outline-offset: 3px; }
@@ -845,7 +848,7 @@
           <p class="h2">Reach out and<br>let’s connect.</p>
         </div>
         <dl class="contact-list">
-          <div><dt class="label">Address</dt><dd><address>255 Main Street, 5th Floor<br>Cambridge, MA 02142</address><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=255+Main+Street%2C+5th+Floor%2C+Cambridge%2C+MA+02142" target="_blank" rel="noopener">Map<span class="visually-hidden"> (opens in a new window)</span></a></dd></div>
+          <div><dt class="label">Address</dt><dd><address>255 Main Street, 5th Floor<br>Cambridge, MA 02142</address><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=255+Main+Street%2C+5th+Floor%2C+Cambridge%2C+MA+02142" target="_blank" rel="noopener">Map<svg class="ar ne" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5 4H12V11"/></svg><span class="visually-hidden"> (opens in a new window)</span></a></dd></div>
           <!-- Placeholder link: swap # for the company's LinkedIn page -->
           <div><dt class="label">Follow us on</dt><dd><a class="social-link" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></dd></div>
         </dl>
