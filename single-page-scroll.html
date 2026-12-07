@@ -483,7 +483,7 @@
   /* The same 80px under the Contact headline */
   #contact .contact-info { row-gap: 80px; }
   /* Pipeline columns: Program, Target, Indication, the bar across Preclinical and Phase 1–3, then Next Milestone */
-  #pipeline .pl-row { grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1.1fr); } /* the phase columns get most of the width */
+  #pipeline .pl-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 0.9fr); } /* the phase columns get most of the width */
   #pipeline .pl-stages, #pipeline .pl-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* Every program row, at rest, hovered or open: white at 90%, over the glow behind the band. The row of column
      labels above them is white too. */
@@ -515,12 +515,12 @@
      name and target centered beside them; the description opens below the last row. The rows take the last three
      columns, so their own columns line up with the header's */
   #pipeline .pl-group {
-    display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1.1fr);
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.6fr) minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 0.9fr);
     column-gap: var(--gutter); align-items: center;
     background-image: var(--pl-cols, none); background-repeat: no-repeat; background-position: var(--pl-cols-x, 0 0); background-size: 1px 100%;
   }
   #pipeline .pl-group-rows { grid-column: 3 / -1; align-self: stretch; }
-  #pipeline .pl-group .pl-row { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1.1fr); background-image: var(--pl-cols-in, none); background-position: var(--pl-cols-in-x, 0 0); }
+  #pipeline .pl-group .pl-row { grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 0.9fr); background-image: var(--pl-cols-in, none); background-position: var(--pl-cols-in-x, 0 0); }
   /* the rule between indication rows starts at the dotted line beside Target */
   /* (drawn on its own layer, so the rows themselves keep their place and their dotted lines stay on the header's) */
   @media (min-width: 761px) { #pipeline .pl-group .pl-row { padding-block: calc(1.85rem + 10px); } } /* the program row 20px taller than the base (10px above and below), under the column labels */
