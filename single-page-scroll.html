@@ -503,8 +503,9 @@
   #pipeline .pl-bar { position: relative; gap: 0; overflow: hidden; }
   #pipeline .pl-slot::after { content: none; }
   #pipeline .pl-bar::after { content: ""; position: absolute; inset: 0; background: var(--link); transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); }
-  #pipeline.will-fill .pl-bar::after { transform: scaleX(0); transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--row, 0) * 0.2s); }
+  #pipeline.will-fill .pl-bar::after { transform: scaleX(0); transition: transform 2.4s cubic-bezier(0.45, 0, 0.25, 1) calc(0.3s + var(--row, 0) * 0.2s); } /* slow, with an ease-in start and a short pause, so the fill is seen leaving 0% */
   #pipeline.will-fill.filled .pl-bar::after { transform: scaleX(var(--progress, 0)); }
+  @media (min-width: 761px) { #pipeline .pl-bar { margin-inline: calc(-0.5 * var(--gutter)); } } /* the bar runs right to the dotted lines at Preclinical's start and Phase 3's end, with no inset */
   /* Program name and its plus in the dark ink, turning light blue when the row is hovered or focused */
   #pipeline .pl-program { color: var(--ink); transition: color 0.2s ease; }
   #pipeline .pl-item:hover .pl-program, #pipeline .pl-group:focus-visible .pl-program { color: var(--tar-heel); }
@@ -520,6 +521,12 @@
     }
     #pipeline .pl-milestone { margin-top: 1.25rem; } /* more room between the progress bar and Next Milestone */
     #pipeline .pl-target { margin-top: 1rem; } /* more room between the program name and Target */
+    /* thin white dividers between the four phases, drawn over the track and the fill */
+    #pipeline .pl-bar::before {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, transparent calc(25% - 1px), #fff calc(25% - 1px) calc(25% + 1px), transparent calc(25% + 1px) calc(50% - 1px),
+        #fff calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px) calc(75% - 1px), #fff calc(75% - 1px) calc(75% + 1px), transparent calc(75% + 1px));
+    }
   }
   /* Program and Target are merged cells: each program is one accordion whose summary spans its indication rows, the
      name and target centered beside them; the description opens below the last row. The rows take the last three
