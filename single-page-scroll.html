@@ -649,8 +649,10 @@
   /* no line on the right of the last column (4 across, 3 at 1024px and below, 2 on phones, like the team cards) */
   #team .logo-cell:nth-child(4n) { border-right: 0; }
   @media (max-width: 1024px) { #team .logo-cell:nth-child(4n) { border-right: 1px solid var(--rule); } #team .logo-cell:nth-child(3n) { border-right: 0; } }
-  @media (max-width: 760px) { #team .logo-cell:nth-child(3n) { border-right: 1px solid var(--rule); } #team .logo-cell:nth-child(2n) { border-right: 0; } }
-  #team .logo-cell img { display: block; max-width: 70%; max-height: 60%; object-fit: contain; }
+  @media (max-width: 760px) { #team .logo-cell:nth-child(3n) { border-right: 1px solid var(--rule); } #team .logo-cell:nth-child(2n) { border-right: 0; } #team .logo-cell { padding: 1rem; } } /* less padding in the narrow phone cells, so the logos stay legible */
+  /* Each logo about the same visual weight: its width grows with the square root of its width ÷ height (--w, set in the script),
+     so long wordmarks get wider and compact marks taller, up to 90% of the cell */
+  #team .logo-cell img { display: block; width: min(90%, calc(var(--w, 70) * 1%)); height: auto; max-height: 60%; object-fit: contain; }
   #team .logo-placeholder { font: 400 0.78125rem/1.3 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); } /* label style, until real logos come in */
   #bio #bio-name { color: #fff; } /* names in white on the tar heel panel (title and bio stay dark ink) */
   #bio .bio-photo[hidden] { display: none; } /* no headshot (Board of Directors): the bio shows name, title and text only */
@@ -1161,8 +1163,19 @@
       { name: 'Name Surname', role: 'Director', bio: 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.' },
       { name: 'Name Surname', role: 'Founder', bio: 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.' }
     ],
-    // Investors: company logos in a grid, no cards or bios; add a logo path (and the company name, for its alt text) as they come in
-    'Investors': Array.from({ length: 8 }, () => ({ name: 'Company', logo: null }))
+    // Investors: company logos in a grid, no cards or bios, in alphabetical order (the company name is the logo's alt text;
+    // ar is the logo's width ÷ height, used to size every logo to about the same visual weight;
+    // scale, where set, nudges one logo up or down from that)
+    'Investors': [
+      { name: 'Abingworth', logo: 'work/investor_logos/Transparent%20logo.png', ar: 5.43 },
+      { name: 'Forbion', logo: 'work/investor_logos/Forbion_Logo_RGB.png', ar: 4.62, scale: 0.745 },
+      { name: 'Jeito Capital', logo: 'work/investor_logos/jeito-logo.svg', ar: 2.58, scale: 0.828 },
+      { name: 'Johnson & Johnson', logo: 'work/investor_logos/JJ_logo_web.png', ar: 10.4, scale: 0.844 },
+      { name: 'Mountainfield Venture Partners', logo: 'work/investor_logos/Mountainfield%20Logo.png', ar: 7.16 },
+      { name: 'Norwest', logo: 'work/investor_logos/Norwest_logo_web.svg', ar: 6.64, scale: 0.828 },
+      { name: 'Qiming Venture Partners', logo: 'work/investor_logos/Qiming_logo_web.png', ar: 3.35 },
+      { name: 'RA Capital Management', logo: 'work/investor_logos/RACAPITAL_LOGO_WORDMARK.svg', ar: 9.04, scale: 0.92 }
+    ]
   };
 
   // The Board of Directors has no headshots: just names and titles, on the cards and in the bio
@@ -1189,7 +1202,7 @@
     grid.classList.toggle('no-photos', noPhotos.has(g));
     grid.classList.toggle('logo-grid', logoGroups.has(g));
     grid.innerHTML = logoGroups.has(g)
-      ? team[g].map(c => `<div class="logo-cell">${c.logo ? `<img src="${c.logo}" alt="${c.name}">` : '<span class="logo-placeholder">Logo</span>'}</div>`).join('')
+      ? team[g].map(c => `<div class="logo-cell">${c.logo ? `<img src="${c.logo}" alt="${c.name.replace(/&/g, '&amp;')}" style="--w: ${(28 * Math.sqrt(c.ar) * (c.scale || 1)).toFixed(1)}">` : '<span class="logo-placeholder">Logo</span>'}</div>`).join('')
       : team[g].map((p, j) =>
       `<button class="person" type="button" data-i="${j}">` +
       (p.photo === null ? '' : `<span class="person-photo" aria-hidden="true">${photo(p)}</span>`) +
